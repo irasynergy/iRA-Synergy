@@ -12,10 +12,10 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: "tm-2",
-    name: "Sneha Patil",
+    name: "Nilesh Thole",
     role: "Sales & Marketing Head",
     bio: "Drives business growth and government partnerships.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80",
+    image: "/images/team/nilesh.jpg",
     email: "sales@irasynergy.com",
     linkedin: "#",
   },
