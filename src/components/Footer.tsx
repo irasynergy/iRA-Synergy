@@ -93,13 +93,19 @@ export default function Footer() {
               <li className="flex flex-col gap-1.5 sm:gap-2">
                 <div className="flex items-center gap-3">
                   <Phone size={16} className="text-ira-accent flex-shrink-0" />
-                  <span className="text-[11px] sm:text-xs text-gray-300">+91 93211 14440</span>
+                  <a href="tel:+917499324994" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 74993 24994</a>
                 </div>
                 <div className="flex items-center gap-3 ml-7">
-                  <span className="text-[11px] sm:text-xs text-gray-300">+91 88880 48480</span>
+                  <a href="tel:+917028344219" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 70283 44219</a>
                 </div>
                 <div className="flex items-center gap-3 ml-7">
-                  <span className="text-[11px] sm:text-xs text-gray-300">+91 80076 29969</span>
+                  <a href="tel:+919321114440" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 93211 14440</a>
+                </div>
+                <div className="flex items-center gap-3 ml-7">
+                  <a href="tel:+918888048480" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 88880 48480</a>
+                </div>
+                <div className="flex items-center gap-3 ml-7">
+                  <a href="tel:+918007629969" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 80076 29969</a>
                 </div>
               </li>
               <li className="flex items-center gap-3">

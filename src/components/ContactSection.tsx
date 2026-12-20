@@ -69,15 +69,22 @@ export default function ContactSection() {
                 </p>
 
                 <div className="space-y-6">
-                  <a href={`tel:${companyInfo.phone}`} className="flex items-start gap-4 group">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-ira-accent transition-colors">
+                  <div className="flex items-start gap-4">
+                    <a href={`tel:${companyInfo.phone.replace(/[^0-9+]/g, "")}`} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 hover:bg-ira-accent transition-colors mt-0.5">
                       <Phone size={18} />
-                    </div>
-                    <div>
+                    </a>
+                    <div className="space-y-1">
                       <p className="text-xs text-white/50 uppercase tracking-wider font-medium">Phone</p>
-                      <p className="font-semibold">{companyInfo.phone}</p>
+                      <a href={`tel:${companyInfo.phone.replace(/[^0-9+]/g, "")}`} className="block font-semibold hover:text-ira-accent transition-colors">
+                        {companyInfo.phone}
+                      </a>
+                      {companyInfo.additionalPhones.map((num) => (
+                        <a key={num} href={`tel:${num.replace(/[^0-9+]/g, "")}`} className="block text-sm text-white/80 hover:text-ira-accent transition-colors">
+                          {num}
+                        </a>
+                      ))}
                     </div>
-                  </a>
+                  </div>
 
                   <a href={`mailto:${companyInfo.email}`} className="flex items-start gap-4 group">
                     <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-ira-accent transition-colors">

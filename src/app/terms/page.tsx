@@ -153,7 +153,7 @@ export default function TermsPage() {
                       <li><strong className="text-gray-900 font-bold">Company:</strong> iRA Synergy Private Limited</li>
                       <li><strong className="text-gray-900 font-bold">Address:</strong> 6th Floor, Gera&apos;s Imperium Gateway, A-620, Nashik Phata, PCMC, Pune, Pimpri-Chinchwad, Maharashtra 411034</li>
                       <li><strong className="text-gray-900 font-bold">Email:</strong> <a href="mailto:info@irasynergy.com" className="text-ira-primary hover:underline">info@irasynergy.com</a></li>
-                      <li><strong className="text-gray-900 font-bold">Phone:</strong> +91 93211 14440</li>
+                      <li><strong className="text-gray-900 font-bold">Phone:</strong> +91 74993 24994, +91 70283 44219, +91 93211 14440</li>
                     </ul>
                   </div>
 

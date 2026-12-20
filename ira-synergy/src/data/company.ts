@@ -128,7 +128,13 @@ export const companyInfo = {
     }
   ],
 
-  phone: "+91 93211 14440",
+  phone: "+91 74993 24994",
+  additionalPhones: [
+    "+91 70283 44219",
+    "+91 93211 14440",
+    "+91 88880 48480",
+    "+91 80076 29969",
+  ],
   email: "info@irasynergy.com",
   website: "www.irasynergy.com",
   address: {
@@ -138,7 +144,7 @@ export const companyInfo = {
     country: "India",
     pincode: "411034",
   },
-  whatsapp: "919321114440",
+  whatsapp: "917499324994",
   social: {
     facebook: "#",
     twitter: "#",

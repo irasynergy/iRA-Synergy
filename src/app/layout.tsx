@@ -125,7 +125,13 @@ export default function RootLayout({
               },
               contactPoint: {
                 "@type": "ContactPoint",
-                telephone: "+91-93211-14440",
+                telephone: [
+                  "+91-74993-24994",
+                  "+91-70283-44219",
+                  "+91-93211-14440",
+                  "+91-88880-48480",
+                  "+91-80076-29969",
+                ],
                 contactType: "sales",
                 email: "info@irasynergy.com",
                 areaServed: "IN",

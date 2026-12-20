@@ -103,12 +103,23 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </p>
           <div className="space-y-3">
             <a
-              href={`tel:${companyInfo.phone}`}
-              className="flex items-center gap-3 text-sm text-gray-700 hover:text-ira-primary"
+              href={`tel:${companyInfo.phone.replace(/[^0-9+]/g, "")}`}
+              className="flex items-center gap-3 text-sm font-semibold text-gray-800 hover:text-ira-primary"
             >
               <Phone size={16} className="text-ira-secondary" />
               {companyInfo.phone}
             </a>
+            <div className="pl-7 space-y-1.5">
+              {companyInfo.additionalPhones.map((num) => (
+                <a
+                  key={num}
+                  href={`tel:${num.replace(/[^0-9+]/g, "")}`}
+                  className="block text-xs text-gray-600 hover:text-ira-primary"
+                >
+                  {num}
+                </a>
+              ))}
+            </div>
             <a
               href={`mailto:${companyInfo.email}`}
               className="flex items-center gap-3 text-sm text-gray-700 hover:text-ira-primary"
