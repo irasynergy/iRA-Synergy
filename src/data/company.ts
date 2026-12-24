@@ -24,7 +24,7 @@ export const teamMembers: TeamMember[] = [
     name: "Umesh More",
     role: "Project Manager",
     bio: "Manages the planning and execution of projects.",
-    image: "/images/team/nilesh.jpg",
+    image: "/images/team/umesh.jpg",
     email: "sales@irasynergy.com",
     linkedin: "#",
   },

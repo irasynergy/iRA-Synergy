@@ -1900,7 +1900,6 @@ export const products: any[] = [
       "/images/generated/containerized-bio-gas-plant-0.jpg",
       "/images/generated/containerized-bio-gas-plant-3.jpg",
       "/images/generated/containerized-bio-gas-plant-4.jpg",
-      "/images/generated/containerized-bio-gas-plant-5.jpg",
       "/images/generated/containerized-bio-gas-plant-2.jpg"
     ],
     "price": "On Request",
