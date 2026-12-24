@@ -1128,7 +1128,6 @@ export const products: any[] = [
     ],
     "images": [
       "/images/products/plastic-baling-machine/1.jpeg",
-      "/images/products/plastic-baling-machine/2.jpeg",
       "/images/generated/plastic-baling-machine-2.jpg"
     ],
     "price": "On Request",
