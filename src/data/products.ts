@@ -498,8 +498,8 @@ export const products: any[] = [
       "EN 16630 Certification"
     ],
     "images": [
-      "/images/products/adult-outdoor-fitness-hub/equipment-1.jpg",
       "/images/products/adult-outdoor-fitness-hub/equipment-2.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-1.jpg",
       "/images/products/adult-outdoor-fitness-hub/equipment-3.jpg",
       "/images/products/adult-outdoor-fitness-hub/equipment-4.jpg",
       "/images/products/adult-outdoor-fitness-hub/equipment-5.jpg",
