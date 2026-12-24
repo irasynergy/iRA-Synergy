@@ -2411,13 +2411,7 @@ export const products: any[] = [
       "EN 16630 Certification"
     ],
     "images": [
-      "/images/products/kids-outdoor-fitness-hub/station-1.png",
-      "/images/products/kids-outdoor-fitness-hub/station-2.png",
-      "/images/products/kids-outdoor-fitness-hub/station-3.png",
-      "/images/products/kids-outdoor-fitness-hub/station-4.png",
-      "/images/products/kids-outdoor-fitness-hub/station-5.png",
-      "/images/products/kids-outdoor-fitness-hub/station-6.png",
-      "/images/products/kids-outdoor-fitness-hub/station-7.png"
+      "/images/products/kids-outdoor-fitness-hub/station-1.png"
     ],
     "price": "On Request",
     "inStock": true,
