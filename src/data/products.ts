@@ -498,9 +498,15 @@ export const products: any[] = [
       "EN 16630 Certification"
     ],
     "images": [
-      "/images/products/adult-outdoor-fitness-hub/1.png",
-      "/images/products/adult-outdoor-fitness-hub/2.png",
-      "/images/products/adult-outdoor-fitness-hub/3.png"
+      "/images/products/adult-outdoor-fitness-hub/equipment-1.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-2.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-3.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-4.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-5.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-6.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-7.jpg",
+      "/images/products/adult-outdoor-fitness-hub/equipment-8.png",
+      "/images/products/adult-outdoor-fitness-hub/equipment-9.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -840,8 +846,8 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/db-uploads/prod_trommel-screening-machine-with-feeding-conveyor_1_1784313502401_a90cj.png",
-      "/images/db-uploads/prod_trommel-screening-machine-with-feeding-conveyor_2_1784313502403_h9o65n.png"
+      "/images/products/trommel-screening-machine-with-feeding-conveyor/primary.png",
+      "/images/products/trommel-screening-machine-with-feeding-conveyor/side-view.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1663,8 +1669,7 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/biomass-gasifier-plant/2.jpeg",
-      "/images/products/biomass-gasifier-plant/1.jpeg"
+      "/images/products/biomass-gasifier-plant/primary.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -2407,8 +2412,13 @@ export const products: any[] = [
       "EN 16630 Certification"
     ],
     "images": [
-      "/images/generated/kids-outdoor-fitness-hub-0.jpg",
-      "/images/generated/kids-outdoor-fitness-hub-1.jpg"
+      "/images/products/kids-outdoor-fitness-hub/station-1.png",
+      "/images/products/kids-outdoor-fitness-hub/station-2.png",
+      "/images/products/kids-outdoor-fitness-hub/station-3.png",
+      "/images/products/kids-outdoor-fitness-hub/station-4.png",
+      "/images/products/kids-outdoor-fitness-hub/station-5.png",
+      "/images/products/kids-outdoor-fitness-hub/station-6.png",
+      "/images/products/kids-outdoor-fitness-hub/station-7.png"
     ],
     "price": "On Request",
     "inStock": true,
