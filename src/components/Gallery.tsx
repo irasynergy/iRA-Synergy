@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import ScrollReveal from "./ui/ScrollReveal";
@@ -8,44 +8,20 @@ import { solutions } from "@/data/solutions";
 import { useProducts } from "./ProductsProvider";
 import { Solution } from "@/types";
 
-import { supabase } from "@/lib/supabase";
-
 export default function Gallery() {
   const [activeSolution, setActiveSolution] = useState<Solution | null>(null);
-  const [galleryImages, setGalleryImages] = useState<{src: string, category: string}[]>([]);
   const { products } = useProducts();
 
-  useEffect(() => {
-    const fetchGallery = async () => {
-      try {
-        const hasUrl = !!(process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL);
-        const hasKey = !!(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY);
-        if (hasUrl && hasKey) {
-          const { data } = await supabase.from('gallery').select('src, category');
-          if (data) setGalleryImages(data);
-        }
-      } catch (e) {}
-    };
-    fetchGallery();
-  }, []);
-
-  // Aggregate images for a specific solution
+  // Aggregate images strictly synced with active products for each solution
   const getAggregatedImages = (solution: Solution) => {
     const relatedProducts = solution.relatedProductSlugs
       .map(slug => products.find(p => p.slug === slug))
       .filter(Boolean);
 
     const productImages = relatedProducts.flatMap(p => p!.images);
-    
-    // Find gallery images that match the solution category
-    const dynamicGalleryImages = galleryImages
-      .filter(img => img.category === solution.title || img.category === solution.shortTitle)
-      .map(img => img.src);
-    
-    const extraImages = solution.extraImages || [];
 
-    // Combine main solution image with all product/machinery images and dynamic gallery images, filtering duplicates
-    return Array.from(new Set([solution.image, ...productImages, ...dynamicGalleryImages, ...extraImages]));
+    // Combine main solution image with active product images only, filtering duplicates
+    return Array.from(new Set([solution.image, ...productImages]));
   };
 
   return (
