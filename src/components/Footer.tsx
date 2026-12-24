@@ -102,9 +102,6 @@ export default function Footer() {
                   <a href="tel:+919321114440" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 93211 14440</a>
                 </div>
                 <div className="flex items-center gap-3 ml-7">
-                  <a href="tel:+918888048480" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 88880 48480</a>
-                </div>
-                <div className="flex items-center gap-3 ml-7">
                   <a href="tel:+918007629969" className="text-[11px] sm:text-xs text-gray-300 hover:text-ira-accent">+91 80076 29969</a>
                 </div>
               </li>
