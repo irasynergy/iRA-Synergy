@@ -12,14 +12,24 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: "tm-2",
-    name: "Nilesh Thole",
+    name: "T.Nilesh",
     role: "Sales & Marketing Head",
     bio: "Drives business growth and government partnerships.",
     image: "/images/team/nilesh.jpg",
     email: "sales@irasynergy.com",
     linkedin: "#",
   },
+  {
+    id: "tm-3",
+    name: "Umesh More",
+    role: "Project Manager",
+    bio: "Manages the planning and execution of projects.",
+    image: "/images/team/nilesh.jpg",
+    email: "sales@irasynergy.com",
+    linkedin: "#",
+  },
 ];
+
 
 export const certifications: Certification[] = [
   { id: "cert-1", name: "ISO 9001:2015", shortName: "ISO 9001", description: "Quality Management System", icon: "Shield", issuer: "ISO" },
