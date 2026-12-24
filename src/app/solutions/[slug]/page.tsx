@@ -125,30 +125,6 @@ export default async function SolutionDetailPage({
           </div>
         </section>
 
-        {/* Video Explanation Section */}
-        <section className="py-20 bg-gray-50 border-b border-gray-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Experience the Future</h2>
-              <p className="text-gray-600 text-lg">
-                Watch how our integrated {solution.shortTitle} solutions revolutionize the landscape, providing sustainable and innovative infrastructure.
-              </p>
-            </div>
-
-            <ScrollReveal>
-              <div className="relative max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl bg-gray-900 aspect-video ring-4 ring-white">
-                <iframe
-                  className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube.com/embed/yXu1wtSQ28Y?si=Onrxbv_BO1xpSZ9B" // Using a placeholder video link
-                  title={`${solution.title} Overview`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
         {/* Core Products Grid Section (Compact) */}
         <section className="py-20 bg-white border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

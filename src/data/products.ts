@@ -645,7 +645,6 @@ export const products: any[] = [
     ],
     "images": [
       "/images/products/solid_incinerator/primary.png",
-      "/images/products/solid_incinerator/4_2.png",
       "/images/generated/solid-waste-incinerator-1.jpg",
       "/images/generated/solid-waste-incinerator-2.jpg"
     ],
@@ -711,7 +710,6 @@ export const products: any[] = [
     "certifications": [],
     "images": [
       "/images/db-uploads/prod_Science Kit Lab_0_1788713119172_zexft.png",
-      "/images/db-uploads/prod_Science Kit Lab_1_1788713119175_qgy3gif.png",
       "/images/db-uploads/prod_Science Kit Lab_2_1788713119178_hrrtgd.png",
       "/images/db-uploads/prod_Science Kit Lab_3_1788713119181_twlze.png"
     ],
@@ -1238,8 +1236,7 @@ export const products: any[] = [
     ],
     "certifications": [],
     "images": [
-      "/images/db-uploads/db_extracted_Atal__Tinkering_Lab_0.png",
-      "/images/generated/smart_school_lab_1783792273147.png"
+      "/images/db-uploads/db_extracted_Atal__Tinkering_Lab_0.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1370,9 +1367,7 @@ export const products: any[] = [
       "Pollution Control Standard"
     ],
     "images": [
-      "/images/products/smoke-control-unit/primary.png",
-      "/images/products/smoke-control-unit/1.jpeg",
-      "/images/generated/smoke-control-unit-1.jpg"
+      "/images/products/smoke-control-unit/primary.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -2897,7 +2892,6 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/generated/smart-pole-0.jpg",
       "/images/generated/smart-pole-1.jpg",
       "/images/generated/smart-pole-2.jpg",
       "/images/generated/smart-pole-3.jpg"
