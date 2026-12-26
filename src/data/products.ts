@@ -80,7 +80,8 @@ export const products: any[] = [
     "badge": "Best Seller",
     "relatedProductSlugs": [
       "ev-rickshaw"
-    ]
+    ],
+    "brochureUrl": "/downloads/brochure_automatic-organic-food-waste-compost-machine.pdf"
   },
   {
     "id": "p-1782298473921",
@@ -203,7 +204,8 @@ export const products: any[] = [
     "relatedProductSlugs": [
       "organic-waste-composter",
       "ev-rickshaw"
-    ]
+    ],
+    "brochureUrl": "/downloads/brochure_smokeless-bio-medical-waste-incinerator.pdf"
   },
   {
     "id": "p-13",
@@ -1331,7 +1333,7 @@ export const products: any[] = [
       "plastic-baling-machine",
       "plastic-grinder-machine"
     ],
-    "brochureUrl": "/downloads/brochure_plastic-shredder-machine_1788713640264_9eovx0l.pdf"
+    "brochureUrl": "/downloads/brochure_municipal-solid-waste-shredder-machine.pdf"
   },
   {
     "id": "p-30",
@@ -1845,7 +1847,8 @@ export const products: any[] = [
     "badge": "Recycling",
     "relatedProductSlugs": [
       "plastic-grinder-machine"
-    ]
+    ],
+    "brochureUrl": "/downloads/brochure_pet-bottle-crusher.pdf"
   },
   {
     "id": "p-26",
@@ -1907,7 +1910,7 @@ export const products: any[] = [
     "relatedProductSlugs": [
       "organic-waste-composter"
     ],
-    "brochureUrl": "/downloads/brochure_containerized-bio-gas-plant_1788713632608_cathha.pdf"
+    "brochureUrl": "/downloads/brochure_containerized-bio-gas-plant.pdf"
   },
   {
     "id": "p-18",
@@ -2345,7 +2348,7 @@ export const products: any[] = [
     "inStock": true,
     "badge": "Smart City",
     "relatedProductSlugs": [],
-    "brochureUrl": "/downloads/brochure_solar-smart-bench_1788713646084_d1a7ss.pdf"
+    "brochureUrl": "/downloads/brochure_smart-solar-bench.pdf"
   },
   {
     "id": "p-1782926238609",
@@ -2590,7 +2593,7 @@ export const products: any[] = [
     "price": "On Request",
     "inStock": true,
     "relatedProductSlugs": [],
-    "brochureUrl": "/downloads/brochure_animal-poultry-waste-incinerator_1788713652584_5kdrj.pdf"
+    "brochureUrl": "/downloads/brochure_dead-animal-solid-waste-incinerator.pdf"
   },
   {
     "id": "p-1787610631259",
@@ -2731,7 +2734,8 @@ export const products: any[] = [
     "badge": "Heavy Duty",
     "relatedProductSlugs": [
       "solid-waste-incinerator"
-    ]
+    ],
+    "brochureUrl": "/downloads/brochure_fuel-free-solid-waste-incinerator.pdf"
   },
   {
     "id": "p-9",
