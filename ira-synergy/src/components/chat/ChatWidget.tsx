@@ -43,7 +43,7 @@ const WELCOME_COPY: Record<
   en: {
     greeting:
       "Hello! I'm **iRA Assistant**. Ask me about any of our 44+ products, technical specs, brochures, comparisons, or request a quote.",
-    placeholder: "Ask about products, specs, or quotes...",
+    placeholder: "Ask products, specs or quotes...",
     chips: [
       "Show all products",
       "Waste management solutions",
@@ -153,22 +153,52 @@ export default function ChatWidget() {
     []
   );
 
-  const { messages, setMessages, sendMessage, status, stop, error } = useChat({
+  const { messages, setMessages, sendMessage, status, stop, error, clearError } = useChat({
     transport,
   });
 
   const isBusy = status === "submitted" || status === "streaming";
 
-  // Auto-pop chat on initial load at the top of the page (without stealing focus)
+  // Device-aware auto-pop on initial load (without stealing focus):
+  // - Desktop (>=1024px): open full chat drawer after 600ms
+  // - Phones & Tablets (<1024px): show compact mini popup bubble after 800ms so the hero stays visible
   useEffect(() => {
+    const isDesktop = window.innerWidth >= 1024;
     const timer = window.setTimeout(() => {
       if (window.scrollY < 100 && !hasInteractedRef.current && !isOpenRef.current) {
-        autoOpenedRef.current = true;
-        setIsOpen(true);
+        if (isDesktop) {
+          autoOpenedRef.current = true;
+          setIsOpen(true);
+        } else if (!idleDismissedRef.current) {
+          setShowIdlePop(true);
+        }
       }
-    }, 600);
+    }, isDesktop ? 600 : 800);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Lock background page scroll on phones when the full-screen chat sheet is open
+  useEffect(() => {
+    if (!isOpen || typeof window === "undefined" || window.innerWidth >= 640) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
+  // Close drawer with Escape key (tablets with keyboard / desktop)
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        autoOpenedRef.current = false;
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   // Wrap chat smoothly down on scroll, and pop a gentle mini message when paused at a spot
   useEffect(() => {
@@ -271,6 +301,7 @@ export default function ChatWidget() {
   };
 
   const handleClear = () => {
+    clearError();
     setMessages([]);
     setShowInlineQuote(false);
     setQuoteModalProduct(null);
@@ -345,10 +376,10 @@ export default function ChatWidget() {
     <>
       {/* Launcher button + idle pause mini popup — rendered inline as bottom item in FloatingActionMenu */}
       <div className="relative flex items-center">
-        {/* Mini popup speech bubble shown when visitor pauses after scrolling */}
+        {/* Mini popup speech bubble shown on mobile/tablet load & when visitor pauses after scrolling */}
         <div
           aria-hidden={isOpen || !showIdlePop}
-          className={`absolute right-full mr-3 bottom-0.5 w-60 max-w-[calc(100vw-6rem)] bg-white text-gray-800 rounded-2xl rounded-br-sm shadow-xl border border-emerald-200 px-3 py-2.5 pr-7 origin-bottom-right transition-all duration-300 ease-out ${
+          className={`absolute right-full mr-2.5 sm:mr-3 bottom-0.5 w-56 sm:w-64 max-w-[calc(100vw-5.5rem)] bg-white text-gray-800 rounded-2xl rounded-br-sm shadow-xl border border-emerald-200 px-3 py-2.5 pr-8 sm:pr-7 origin-bottom-right transition-all duration-300 ease-out ${
             !isOpen && showIdlePop
               ? "opacity-100 scale-100 translate-x-0 pointer-events-auto"
               : "opacity-0 scale-90 translate-x-2 pointer-events-none"
@@ -359,7 +390,7 @@ export default function ChatWidget() {
             onClick={dismissIdlePop}
             tabIndex={!isOpen && showIdlePop ? 0 : -1}
             aria-label="Dismiss assistant tip"
-            className="absolute top-1.5 right-1.5 p-0.5 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+            className="absolute top-1 right-1 p-1.5 sm:p-0.5 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer touch-manipulation"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -367,7 +398,7 @@ export default function ChatWidget() {
             type="button"
             onClick={(e) => openManually(e.currentTarget)}
             tabIndex={!isOpen && showIdlePop ? 0 : -1}
-            className="text-left block w-full cursor-pointer"
+            className="text-left block w-full cursor-pointer touch-manipulation"
           >
             <span className="flex items-center gap-1.5 text-[11px] font-semibold text-ira-primary mb-0.5">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -386,7 +417,7 @@ export default function ChatWidget() {
           aria-hidden={isOpen}
           tabIndex={isOpen ? -1 : 0}
           title="iRA Assistant — Ask specs & quotes"
-          className={`relative group flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:scale-110 w-12 h-12 md:w-14 md:h-14 bg-ira-primary hover:bg-ira-primary-dark text-white rounded-full border border-white/15 cursor-pointer ${
+          className={`relative group flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:scale-110 w-12 h-12 md:w-14 md:h-14 bg-ira-primary hover:bg-ira-primary-dark text-white rounded-full border border-white/15 cursor-pointer touch-manipulation ${
             isOpen ? "opacity-0 scale-75 pointer-events-none" : "opacity-100 scale-100"
           }`}
         >
@@ -404,19 +435,19 @@ export default function ChatWidget() {
         </button>
       </div>
 
-      {/* Chat Drawer — pops open at bottom-right and wraps smoothly down into corner icon */}
+      {/* Chat Drawer — full-screen sheet on phones, floating right panel on tablets & desktop */}
       <div
         role="dialog"
         aria-label="iRA Assistant Chat"
         aria-hidden={!isOpen}
-        className={`fixed z-[60] bottom-4 sm:bottom-6 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[410px] h-[min(640px,calc(100vh-5.5rem))] bg-ira-surface rounded-2xl shadow-2xl border border-emerald-900/15 flex flex-col overflow-hidden origin-bottom-right transition-all duration-300 ease-out ${
+        className={`fixed z-[70] inset-0 w-full h-[100dvh] rounded-none sm:inset-auto sm:bottom-5 sm:right-5 sm:w-[400px] md:w-[420px] sm:h-[min(620px,calc(100dvh-5rem))] lg:bottom-6 lg:right-6 lg:h-[min(650px,calc(100dvh-5.5rem))] sm:rounded-2xl bg-ira-surface shadow-2xl border-0 sm:border sm:border-emerald-900/15 flex flex-col overflow-hidden origin-bottom-right transition-all duration-300 ease-out ${
           isOpen
             ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 scale-75 translate-y-6 pointer-events-none"
+            : "opacity-0 sm:scale-75 translate-y-8 sm:translate-y-6 pointer-events-none"
         }`}
       >
           {/* Header */}
-          <div className="bg-gradient-to-r from-ira-primary-dark to-ira-primary text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+          <div className="bg-gradient-to-r from-ira-primary-dark to-ira-primary text-white px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:py-3 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0">
                 <Bot className="w-5 h-5 text-emerald-200" />
@@ -441,7 +472,7 @@ export default function ChatWidget() {
                 rel="noopener noreferrer"
                 title="Continue on WhatsApp"
                 aria-label="Continue on WhatsApp"
-                className="p-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white transition-colors"
+                className="p-2.5 sm:p-1.5 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white transition-colors touch-manipulation"
               >
                 <WhatsAppIcon className="w-4 h-4" />
               </a>
@@ -451,7 +482,7 @@ export default function ChatWidget() {
                   onClick={handleClear}
                   title="Clear conversation"
                   aria-label="Clear conversation"
-                  className="p-1.5 rounded-lg hover:bg-white/15 text-emerald-100 transition-colors cursor-pointer"
+                  className="p-2.5 sm:p-1.5 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-lg hover:bg-white/15 text-emerald-100 transition-colors cursor-pointer touch-manipulation"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -461,16 +492,16 @@ export default function ChatWidget() {
                 onClick={closeDrawer}
                 title="Close chat"
                 aria-label="Close chat"
-                className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors cursor-pointer"
+                className="p-2.5 sm:p-1.5 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-lg hover:bg-white/15 text-white transition-colors cursor-pointer touch-manipulation"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5 sm:w-4 sm:h-4" />
               </button>
             </div>
           </div>
 
           {/* Language Selector & Active Product Context Bar */}
           <div className="px-3 py-2 bg-white border-b border-gray-200/80 flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-1 flex-wrap">
+            <div className="flex items-center gap-1.5 sm:gap-1 flex-wrap">
               {LANG_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
@@ -480,7 +511,7 @@ export default function ChatWidget() {
                     autoOpenedRef.current = false;
                     setLanguage(opt.code);
                   }}
-                  className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded-full text-[12px] sm:text-[11px] font-medium transition-colors cursor-pointer touch-manipulation ${
                     language === opt.code
                       ? "bg-ira-primary text-white"
                       : "bg-gray-100 text-gray-600 hover:bg-emerald-50 hover:text-ira-primary"
@@ -498,7 +529,7 @@ export default function ChatWidget() {
                 setQuoteModalProduct(currentProduct?.name || "");
                 setShowInlineQuote((prev) => !prev);
               }}
-              className="text-[11px] font-semibold text-ira-primary hover:text-ira-accent whitespace-nowrap cursor-pointer"
+              className="px-2 py-1 sm:p-0 text-[12px] sm:text-[11px] font-semibold text-ira-primary hover:text-ira-accent whitespace-nowrap cursor-pointer touch-manipulation"
             >
               + Get Quote
             </button>
@@ -514,18 +545,18 @@ export default function ChatWidget() {
           )}
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 space-y-3">
             {/* Welcome Card */}
             <div className="bg-white rounded-2xl rounded-tl-sm border border-gray-200/80 p-3 shadow-xs space-y-2.5">
               <SafeFormattedText text={welcome.greeting} />
               {messages.length === 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-2 sm:gap-1.5 pt-1">
                   {contextualChips.map((chip) => (
                     <button
                       key={chip}
                       type="button"
                       onClick={() => submitText(chip)}
-                      className="text-left px-2.5 py-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-ira-primary-dark text-[11.5px] font-medium transition-colors cursor-pointer"
+                      className="text-left px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-ira-primary-dark text-[12.5px] sm:text-[11.5px] font-medium transition-colors cursor-pointer touch-manipulation"
                     >
                       {chip}
                     </button>
@@ -689,7 +720,7 @@ export default function ChatWidget() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Bar */}
+          {/* Input Bar — 16px text on mobile prevents iOS Safari auto-zoom */}
           <form
             onSubmit={handleFormSubmit}
             className="p-2.5 bg-white border-t border-gray-200 flex items-center gap-2 shrink-0"
@@ -711,31 +742,31 @@ export default function ChatWidget() {
               }}
               placeholder={welcome.placeholder}
               maxLength={2000}
-              className="flex-1 px-3 py-2 rounded-xl bg-gray-100 text-[13.5px] text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-ira-primary/30 focus:bg-white border border-transparent focus:border-ira-primary/40 transition-colors"
+              className="flex-1 px-3.5 py-2.5 sm:px-3 sm:py-2 rounded-xl bg-gray-100 text-[16px] sm:text-[13.5px] text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-ira-primary/30 focus:bg-white border border-transparent focus:border-ira-primary/40 transition-colors touch-manipulation"
             />
             {isBusy ? (
               <button
                 type="button"
                 onClick={() => stop()}
                 aria-label="Stop generating"
-                className="w-9 h-9 rounded-xl bg-gray-800 hover:bg-gray-900 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl bg-gray-800 hover:bg-gray-900 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer touch-manipulation"
               >
-                <Square className="w-3.5 h-3.5 fill-current" />
+                <Square className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" />
               </button>
             ) : (
               <button
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send message"
-                className="w-9 h-9 rounded-xl bg-ira-primary hover:bg-ira-accent disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                className="w-11 h-11 sm:w-9 sm:h-9 rounded-xl bg-ira-primary hover:bg-ira-accent disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer touch-manipulation"
               >
                 <Send className="w-4 h-4" />
               </button>
             )}
           </form>
 
-          {/* Footer Attribution */}
-          <div className="px-3 py-1 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-500 shrink-0">
+          {/* Footer Attribution (with iOS home-indicator safe area on phones) */}
+          <div className="px-3 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:py-1 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-500 shrink-0">
             <span>iRA Synergy Pvt. Ltd. • Price on Request</span>
             <a
               href={`mailto:${companyInfo.email}`}

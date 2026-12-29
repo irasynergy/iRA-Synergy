@@ -32,12 +32,12 @@ export default function FloatingActionMenu() {
   };
 
   return (
-    <div className="fixed z-50 bottom-5 md:bottom-7 right-4 md:right-7 flex flex-col items-center gap-2.5">
+    <div className="fixed z-50 bottom-[max(1rem,env(safe-area-inset-bottom))] md:bottom-7 right-3 sm:right-4 md:right-7 flex flex-col items-center gap-2 sm:gap-2.5">
       
       {/* Back To Top Button */}
       <button 
         onClick={scrollTop}
-        className={`flex items-center justify-center shadow-lg transition-all duration-300 hover:bg-ira-primary hover:-translate-y-1 w-10 h-10 md:w-11 md:h-11 bg-gray-900 text-white rounded-full ${
+        className={`flex items-center justify-center shadow-lg transition-all duration-300 hover:bg-ira-primary hover:-translate-y-1 w-10 h-10 md:w-11 md:h-11 bg-gray-900 text-white rounded-full touch-manipulation ${
           showScroll ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-50 pointer-events-none absolute bottom-0'
         }`}
         aria-label="Back to top"
@@ -49,7 +49,7 @@ export default function FloatingActionMenu() {
       <a 
         href={`mailto:${companyInfo.email}`}
         aria-label="Email Us"
-        className="flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 w-11 h-11 md:w-12 md:h-12 bg-amber-500 hover:bg-amber-600 text-white rounded-full"
+        className="flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 w-11 h-11 md:w-12 md:h-12 bg-amber-500 hover:bg-amber-600 text-white rounded-full touch-manipulation"
       >
         <Mail size={20} className="md:w-5 md:h-5" />
       </a>
@@ -58,7 +58,7 @@ export default function FloatingActionMenu() {
       <a 
         href={`tel:${companyInfo.phone.replace(/[^0-9+]/g, '')}`}
         aria-label="Call Us"
-        className="flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 w-11 h-11 md:w-12 md:h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full"
+        className="flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 w-11 h-11 md:w-12 md:h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full touch-manipulation"
       >
         <Phone size={20} className="md:w-5 md:h-5" />
       </a>
@@ -70,7 +70,7 @@ export default function FloatingActionMenu() {
         rel="noopener noreferrer"
         aria-label="WhatsApp Us"
         title="WhatsApp Us"
-        className="relative group flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 w-12 h-12 md:w-14 md:h-14 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-full"
+        className="relative group flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 w-12 h-12 md:w-14 md:h-14 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-full touch-manipulation"
       >
         <WhatsAppIcon className="w-6 h-6 md:w-7 md:h-7" />
         <span className="hidden sm:flex items-center pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-full mr-3 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-[12px] font-medium whitespace-nowrap shadow-lg">
