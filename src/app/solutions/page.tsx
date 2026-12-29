@@ -4,7 +4,6 @@ import Image from "next/image";
 import { School, Recycle, Sun, HeartPulse, Dumbbell, Building2, ArrowRight, CheckCircle2, Shield } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import CTABanner from "@/components/CTABanner";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -138,7 +137,6 @@ export default function SolutionsPage() {
         <CTABanner />
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }

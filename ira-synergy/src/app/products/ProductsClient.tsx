@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Search, Building2, Zap, Recycle, HeartPulse, Dumbbell, GraduationCap, SlidersHorizontal, LayoutGrid, List, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ProductCard from "@/components/ProductCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { products as staticProducts, productCategories } from "@/data/products";
@@ -179,7 +178,6 @@ export default function ProductsClient({
         </div>
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }

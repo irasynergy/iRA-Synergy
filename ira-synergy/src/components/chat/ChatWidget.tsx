@@ -1,0 +1,750 @@
+"use client";
+
+import { useState, useRef, useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
+import {
+  Bot,
+  X,
+  Send,
+  Square,
+  Trash2,
+  Sparkles,
+  Loader2,
+} from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { companyInfo } from "@/data/company";
+import { useProducts } from "@/components/ProductsProvider";
+import type {
+  AssistantCardPayload,
+  ProductSummaryCard,
+  ComparisonPayload,
+  SupportedLanguage,
+} from "@/lib/ai/knowledge";
+import {
+  SafeFormattedText,
+  AssistantProductCard,
+  AssistantCompareTable,
+  InlineEnquiryForm,
+} from "@/components/chat/ChatMessageCards";
+
+const LANG_OPTIONS: { code: SupportedLanguage; label: string }[] = [
+  { code: "en", label: "EN" },
+  { code: "hi", label: "हिं" },
+  { code: "mr", label: "मर" },
+  { code: "hinglish", label: "Hinglish" },
+];
+
+const WELCOME_COPY: Record<
+  SupportedLanguage,
+  { greeting: string; placeholder: string; chips: string[] }
+> = {
+  en: {
+    greeting:
+      "Hello! I'm **iRA Assistant**. Ask me about any of our 44+ products, technical specs, brochures, comparisons, or request a quote.",
+    placeholder: "Ask about products, specs, or quotes...",
+    chips: [
+      "Show all products",
+      "Waste management solutions",
+      "Hospital waste machine",
+      "Get a quote",
+    ],
+  },
+  hi: {
+    greeting:
+      "नमस्ते! मैं **iRA Assistant** हूँ। हमारे 44+ प्रोडक्ट्स के स्पेसिफिकेशन, ब्रोशर, तुलना या कोटेशन के बारे में पूछें।",
+    placeholder: "प्रोडक्ट, स्पेसिफिकेशन या कोटेशन पूछें...",
+    chips: [
+      "सभी प्रोडक्ट दिखाएं",
+      "वेस्ट मैनेजमेंट प्रोडक्ट",
+      "अस्पताल के लिए मशीन",
+      "कोटेशन चाहिए",
+    ],
+  },
+  mr: {
+    greeting:
+      "नमस्कार! मी **iRA Assistant** आहे. आमच्या 44+ उत्पादनांचे स्पेसिफिकेशन्स, ब्रोशर, तुलना किंवा कोटेशनबद्दल विचारा.",
+    placeholder: "प्रॉडक्ट, स्पेसिफिकेशन्स किंवा कोटेशन विचारा...",
+    chips: [
+      "सर्व उत्पादने दाखवा",
+      "वेस्ट मॅनेजमेंट उत्पादने",
+      "शाळेसाठी लॅब",
+      "तुमचा पत्ता आणि फोन नंबर",
+    ],
+  },
+  hinglish: {
+    greeting:
+      "Namaste! Main **iRA Assistant** hoon. Kisi bhi product ke specs, brochure, comparison ya quote ke baare mein poochhein.",
+    placeholder: "Apna sawaal Hinglish mein poochhein...",
+    chips: [
+      "All products dikhao",
+      "E cart for garbage ka range aur price",
+      "Hospital ke liye machine suggest karo",
+      "Office address & WhatsApp",
+    ],
+  },
+};
+
+function extractProductCardsFromToolOutput(
+  toolName: string,
+  output: unknown
+): {
+  products?: ProductSummaryCard[];
+  comparison?: ComparisonPayload;
+} {
+  if (!output || typeof output !== "object") return {};
+  const obj = output as Record<string, unknown>;
+
+  if (toolName === "searchProducts" && Array.isArray(obj.results)) {
+    return { products: obj.results as ProductSummaryCard[] };
+  }
+  if (toolName === "recommendProducts" && Array.isArray(obj.recommendations)) {
+    return { products: obj.recommendations as ProductSummaryCard[] };
+  }
+  if (toolName === "getProductDetails" && obj.found && obj.product) {
+    return { products: [obj.product as ProductSummaryCard] };
+  }
+  if (toolName === "compareProducts" && obj.found && obj.comparison) {
+    return { comparison: obj.comparison as ComparisonPayload };
+  }
+  return {};
+}
+
+export default function ChatWidget() {
+  const pathname = usePathname();
+  const { products } = useProducts();
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [showIdlePop, setShowIdlePop] = useState(false);
+  const [input, setInput] = useState("");
+  const [language, setLanguage] = useState<SupportedLanguage>("en");
+  const [quoteModalProduct, setQuoteModalProduct] = useState<string | null>(null);
+  const [showInlineQuote, setShowInlineQuote] = useState(false);
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const autoOpenedRef = useRef(false);
+  const hasInteractedRef = useRef(false);
+  const isOpenRef = useRef(false);
+  const idleDismissedRef = useRef(false);
+  const idleTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
+
+  // Detect product slug when visitor is on /products/[slug]
+  const currentProductSlug = useMemo(() => {
+    const match = pathname?.match(/^\/products\/([^/]+)/);
+    return match?.[1];
+  }, [pathname]);
+
+  const currentProduct = useMemo(() => {
+    if (!currentProductSlug) return undefined;
+    return products.find((p) => p.slug === currentProductSlug);
+  }, [currentProductSlug, products]);
+
+  const transport = useMemo(
+    () =>
+      new DefaultChatTransport({
+        api: "/api/chat",
+      }),
+    []
+  );
+
+  const { messages, setMessages, sendMessage, status, stop, error } = useChat({
+    transport,
+  });
+
+  const isBusy = status === "submitted" || status === "streaming";
+
+  // Auto-pop chat on initial load at the top of the page (without stealing focus)
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (window.scrollY < 100 && !hasInteractedRef.current && !isOpenRef.current) {
+        autoOpenedRef.current = true;
+        setIsOpen(true);
+      }
+    }, 600);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Wrap chat smoothly down on scroll, and pop a gentle mini message when paused at a spot
+  useEffect(() => {
+    const clearIdleTimer = () => {
+      if (idleTimerRef.current !== null) {
+        window.clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
+    };
+
+    const onScroll = () => {
+      setShowIdlePop(false);
+      clearIdleTimer();
+
+      if (window.scrollY > 120 && isOpenRef.current && autoOpenedRef.current && !hasInteractedRef.current) {
+        autoOpenedRef.current = false;
+        setIsOpen(false);
+      }
+
+      if (window.scrollY > 120 && !idleDismissedRef.current) {
+        idleTimerRef.current = window.setTimeout(() => {
+          if (!isOpenRef.current && !idleDismissedRef.current) {
+            setShowIdlePop(true);
+          }
+        }, 3000);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearIdleTimer();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isOpen && hasInteractedRef.current) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, status, showInlineQuote, isOpen]);
+
+  const openManually = (triggerEl?: HTMLButtonElement) => {
+    triggerEl?.blur();
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+    }
+    setShowIdlePop(false);
+    hasInteractedRef.current = true;
+    autoOpenedRef.current = false;
+    setIsOpen(true);
+    window.setTimeout(() => inputRef.current?.focus(), 180);
+  };
+
+  const dismissIdlePop = () => {
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+    }
+    idleDismissedRef.current = true;
+    setShowIdlePop(false);
+  };
+
+  const closeDrawer = () => {
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+    }
+    setShowIdlePop(false);
+    autoOpenedRef.current = false;
+    setIsOpen(false);
+  };
+
+  const submitText = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed || isBusy) return;
+    hasInteractedRef.current = true;
+    autoOpenedRef.current = false;
+    setShowInlineQuote(false);
+    sendMessage(
+      { text: trimmed },
+      {
+        body: {
+          currentProductSlug,
+          preferredLanguage: language,
+        },
+      }
+    );
+    setInput("");
+  };
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitText(input);
+  };
+
+  const handleRequestQuote = (productName: string) => {
+    setQuoteModalProduct(productName);
+    setShowInlineQuote(true);
+  };
+
+  const handleClear = () => {
+    setMessages([]);
+    setShowInlineQuote(false);
+    setQuoteModalProduct(null);
+  };
+
+  // Build WhatsApp handoff URL with short conversation summary
+  const whatsappHref = useMemo(() => {
+    const lastUserMsg = [...messages]
+      .reverse()
+      .find((m) => m.role === "user")
+      ?.parts.filter((p): p is { type: "text"; text: string } => p.type === "text")
+      .map((p) => p.text)
+      .join(" ")
+      .slice(0, 140);
+
+    const summary = lastUserMsg
+      ? `Hi iRA Synergy, I was chatting with iRA Assistant about: "${lastUserMsg}"${
+          currentProduct ? ` (Viewing: ${currentProduct.name})` : ""
+        }. Please share details/quotation.`
+      : currentProduct
+      ? `Hi iRA Synergy, I am interested in ${currentProduct.name}. Please share specifications and quotation.`
+      : "Hi iRA Synergy, I would like to enquire about your products.";
+
+    return `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(summary)}`;
+  }, [messages, currentProduct]);
+
+  const welcome = WELCOME_COPY[language];
+  const contextualChips = currentProduct
+    ? [
+        language === "hi"
+          ? "इसके स्पेसिफिकेशन बताएं"
+          : language === "mr"
+          ? "याचे स्पेसिफिकेशन्स सांगा"
+          : language === "hinglish"
+          ? "Iske specs batao"
+          : "Specs of this product",
+        language === "hi"
+          ? "ब्रोशर PDF डाउनलोड"
+          : language === "mr"
+          ? "ब्रोशर PDF"
+          : language === "hinglish"
+          ? "Brochure PDF chahiye"
+          : "Download brochure",
+        language === "hi"
+          ? "कीमत और कोटेशन"
+          : language === "mr"
+          ? "किंमत आणि कोटेशन"
+          : language === "hinglish"
+          ? "Iska price aur quote batao"
+          : "Get a quote for this",
+        ...welcome.chips.slice(0, 1),
+      ]
+    : welcome.chips;
+
+  const idlePopMessage = currentProduct
+    ? language === "hi"
+      ? `${currentProduct.name} के स्पेसिफिकेशन, ब्रोशर या कोटेशन चाहिए?`
+      : language === "mr"
+      ? `${currentProduct.name} चे स्पेसिफिकेशन्स, ब्रोशर किंवा कोटेशन हवे का?`
+      : language === "hinglish"
+      ? `${currentProduct.name} ke specs, brochure ya quote chahiye?`
+      : `Need specs, brochure, or a quote for ${currentProduct.name}?`
+    : language === "hi"
+    ? "हमारे प्रोडक्ट्स या कोटेशन के बारे में कोई सवाल है? iRA Assistant से पूछें!"
+    : language === "mr"
+    ? "आमच्या उत्पादनांबद्दल किंवा कोटेशनसाठी काही प्रश्न आहे का? iRA Assistant ला विचारा!"
+    : language === "hinglish"
+    ? "Products ya quote ke baare mein koi sawaal hai? iRA Assistant se poochhein!"
+    : "Have a question about our products or need a quote? Ask iRA Assistant!";
+
+  return (
+    <>
+      {/* Launcher button + idle pause mini popup — rendered inline as bottom item in FloatingActionMenu */}
+      <div className="relative flex items-center">
+        {/* Mini popup speech bubble shown when visitor pauses after scrolling */}
+        <div
+          aria-hidden={isOpen || !showIdlePop}
+          className={`absolute right-full mr-3 bottom-0.5 w-60 max-w-[calc(100vw-6rem)] bg-white text-gray-800 rounded-2xl rounded-br-sm shadow-xl border border-emerald-200 px-3 py-2.5 pr-7 origin-bottom-right transition-all duration-300 ease-out ${
+            !isOpen && showIdlePop
+              ? "opacity-100 scale-100 translate-x-0 pointer-events-auto"
+              : "opacity-0 scale-90 translate-x-2 pointer-events-none"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={dismissIdlePop}
+            tabIndex={!isOpen && showIdlePop ? 0 : -1}
+            aria-label="Dismiss assistant tip"
+            className="absolute top-1.5 right-1.5 p-0.5 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => openManually(e.currentTarget)}
+            tabIndex={!isOpen && showIdlePop ? 0 : -1}
+            className="text-left block w-full cursor-pointer"
+          >
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-ira-primary mb-0.5">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              iRA Assistant
+            </span>
+            <span className="block text-[12px] leading-snug text-gray-700">
+              {idlePopMessage}
+            </span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={(e) => openManually(e.currentTarget)}
+          aria-label="Open iRA Assistant"
+          aria-hidden={isOpen}
+          tabIndex={isOpen ? -1 : 0}
+          title="iRA Assistant — Ask specs & quotes"
+          className={`relative group flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 ease-out hover:scale-110 w-12 h-12 md:w-14 md:h-14 bg-ira-primary hover:bg-ira-primary-dark text-white rounded-full border border-white/15 cursor-pointer ${
+            isOpen ? "opacity-0 scale-75 pointer-events-none" : "opacity-100 scale-100"
+          }`}
+        >
+          <Bot className="w-6 h-6 md:w-7 md:h-7" />
+          <span className="absolute top-0.5 right-0.5 flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 border border-ira-primary" />
+          </span>
+          {!showIdlePop && (
+            <span className="hidden sm:flex items-center gap-1.5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute right-full mr-3 px-3 py-1.5 rounded-lg bg-ira-primary-dark text-white text-[12px] font-medium whitespace-nowrap shadow-lg border border-white/10">
+              iRA Assistant
+              <span className="text-emerald-200 font-normal">— Ask specs & quotes</span>
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* Chat Drawer — pops open at bottom-right and wraps smoothly down into corner icon */}
+      <div
+        role="dialog"
+        aria-label="iRA Assistant Chat"
+        aria-hidden={!isOpen}
+        className={`fixed z-[60] bottom-4 sm:bottom-6 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[410px] h-[min(640px,calc(100vh-5.5rem))] bg-ira-surface rounded-2xl shadow-2xl border border-emerald-900/15 flex flex-col overflow-hidden origin-bottom-right transition-all duration-300 ease-out ${
+          isOpen
+            ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 scale-75 translate-y-6 pointer-events-none"
+        }`}
+      >
+          {/* Header */}
+          <div className="bg-gradient-to-r from-ira-primary-dark to-ira-primary text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <Bot className="w-5 h-5 text-emerald-200" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-[14px] font-bold leading-tight truncate">
+                    iRA Assistant
+                  </h3>
+                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                </div>
+                <p className="text-[11px] text-emerald-100/90 truncate">
+                  Product specs • EN / हिं / मर / Hinglish
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Continue on WhatsApp"
+                aria-label="Continue on WhatsApp"
+                className="p-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+              </a>
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  title="Clear conversation"
+                  aria-label="Clear conversation"
+                  className="p-1.5 rounded-lg hover:bg-white/15 text-emerald-100 transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={closeDrawer}
+                title="Close chat"
+                aria-label="Close chat"
+                className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Language Selector & Active Product Context Bar */}
+          <div className="px-3 py-2 bg-white border-b border-gray-200/80 flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center gap-1 flex-wrap">
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => {
+                    hasInteractedRef.current = true;
+                    autoOpenedRef.current = false;
+                    setLanguage(opt.code);
+                  }}
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                    language === opt.code
+                      ? "bg-ira-primary text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-emerald-50 hover:text-ira-primary"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                hasInteractedRef.current = true;
+                autoOpenedRef.current = false;
+                setQuoteModalProduct(currentProduct?.name || "");
+                setShowInlineQuote((prev) => !prev);
+              }}
+              className="text-[11px] font-semibold text-ira-primary hover:text-ira-accent whitespace-nowrap cursor-pointer"
+            >
+              + Get Quote
+            </button>
+          </div>
+
+          {currentProduct && (
+            <div className="px-3 py-1.5 bg-emerald-50 border-b border-emerald-100 flex items-center gap-1.5 text-[11.5px] text-ira-primary-dark shrink-0">
+              <Sparkles className="w-3.5 h-3.5 text-ira-accent shrink-0" />
+              <span className="truncate">
+                Viewing: <strong>{currentProduct.name}</strong>
+              </span>
+            </div>
+          )}
+
+          {/* Messages Area */}
+          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
+            {/* Welcome Card */}
+            <div className="bg-white rounded-2xl rounded-tl-sm border border-gray-200/80 p-3 shadow-xs space-y-2.5">
+              <SafeFormattedText text={welcome.greeting} />
+              {messages.length === 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {contextualChips.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => submitText(chip)}
+                      className="text-left px-2.5 py-1.5 rounded-full border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-ira-primary-dark text-[11.5px] font-medium transition-colors cursor-pointer"
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Conversation Messages */}
+            {messages.map((message) => {
+              const isUser = message.role === "user";
+              const collectedProducts: ProductSummaryCard[] = [];
+              const seenSlugs = new Set<string>();
+              let comparison: ComparisonPayload | undefined;
+              let shouldOpenEnquiry = false;
+              let enquiryProduct: string | undefined;
+
+              if (!isUser) {
+                for (const part of message.parts) {
+                  const p = part as unknown as Record<string, unknown>;
+                  if (p.type === "data-ira-cards" && p.data && typeof p.data === "object") {
+                    const cardData = p.data as AssistantCardPayload;
+                    if (Array.isArray(cardData.products)) {
+                      for (const prod of cardData.products) {
+                        if (!seenSlugs.has(prod.slug)) {
+                          seenSlugs.add(prod.slug);
+                          collectedProducts.push(prod);
+                        }
+                      }
+                    }
+                    if (cardData.comparison) {
+                      comparison = cardData.comparison;
+                    }
+                    if (cardData.openEnquiry) {
+                      shouldOpenEnquiry = true;
+                      enquiryProduct = cardData.enquiryProduct;
+                    }
+                  } else if (
+                    typeof p.type === "string" &&
+                    p.type.startsWith("tool-") &&
+                    p.state === "output-available"
+                  ) {
+                    const toolName = p.type.slice(5);
+                    const extracted = extractProductCardsFromToolOutput(
+                      toolName,
+                      p.output
+                    );
+                    if (extracted.products) {
+                      for (const prod of extracted.products) {
+                        if (!seenSlugs.has(prod.slug)) {
+                          seenSlugs.add(prod.slug);
+                          collectedProducts.push(prod);
+                        }
+                      }
+                    }
+                    if (extracted.comparison) {
+                      comparison = extracted.comparison;
+                    }
+                  }
+                }
+              }
+
+              const textParts = message.parts
+                .filter(
+                  (part): part is { type: "text"; text: string } =>
+                    part.type === "text" && typeof part.text === "string"
+                )
+                .map((part) => part.text)
+                .join("\n\n");
+
+              if (isUser) {
+                return (
+                  <div key={message.id} className="flex justify-end">
+                    <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-ira-primary text-white px-3.5 py-2 text-[13.5px] leading-relaxed shadow-xs">
+                      {textParts}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div key={message.id} className="space-y-2 max-w-[94%]">
+                  {textParts && (
+                    <div className="bg-white rounded-2xl rounded-tl-sm border border-gray-200/80 p-3 shadow-xs">
+                      <SafeFormattedText text={textParts} />
+                    </div>
+                  )}
+
+                  {comparison && (
+                    <AssistantCompareTable
+                      comparison={comparison}
+                      onRequestQuote={handleRequestQuote}
+                    />
+                  )}
+
+                  {!comparison && collectedProducts.length > 0 && (
+                    <div className="space-y-2">
+                      {collectedProducts.slice(0, 4).map((prod) => (
+                        <AssistantProductCard
+                          key={prod.slug}
+                          product={prod}
+                          onRequestQuote={handleRequestQuote}
+                        />
+                      ))}
+                    </div>
+                  )}
+
+                  {shouldOpenEnquiry && (
+                    <InlineEnquiryForm
+                      defaultProduct={enquiryProduct || currentProduct?.name}
+                      language={language}
+                    />
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Manual Inline Quote Form */}
+            {showInlineQuote && (
+              <div className="max-w-[94%] space-y-1.5">
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowInlineQuote(false)}
+                    className="text-[11px] text-gray-500 hover:text-gray-800 cursor-pointer"
+                  >
+                    Hide form ✕
+                  </button>
+                </div>
+                <InlineEnquiryForm
+                  defaultProduct={quoteModalProduct || currentProduct?.name}
+                  language={language}
+                />
+              </div>
+            )}
+
+            {/* Thinking Indicator */}
+            {isBusy && (
+              <div className="flex items-center gap-2 text-[12px] text-gray-500 pl-1">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-ira-primary" />
+                <span>Thinking...</span>
+              </div>
+            )}
+
+            {/* Error Banner */}
+            {error && (
+              <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+                Sorry, something went wrong. Please try again or reach us on{" "}
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-medium"
+                >
+                  WhatsApp
+                </a>
+                .
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Input Bar */}
+          <form
+            onSubmit={handleFormSubmit}
+            className="p-2.5 bg-white border-t border-gray-200 flex items-center gap-2 shrink-0"
+          >
+            <input
+              ref={inputRef}
+              id="ira-assistant-input"
+              name="message"
+              type="text"
+              value={input}
+              onFocus={() => {
+                hasInteractedRef.current = true;
+                autoOpenedRef.current = false;
+              }}
+              onChange={(e) => {
+                hasInteractedRef.current = true;
+                autoOpenedRef.current = false;
+                setInput(e.target.value);
+              }}
+              placeholder={welcome.placeholder}
+              maxLength={2000}
+              className="flex-1 px-3 py-2 rounded-xl bg-gray-100 text-[13.5px] text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-ira-primary/30 focus:bg-white border border-transparent focus:border-ira-primary/40 transition-colors"
+            />
+            {isBusy ? (
+              <button
+                type="button"
+                onClick={() => stop()}
+                aria-label="Stop generating"
+                className="w-9 h-9 rounded-xl bg-gray-800 hover:bg-gray-900 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <Square className="w-3.5 h-3.5 fill-current" />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={!input.trim()}
+                aria-label="Send message"
+                className="w-9 h-9 rounded-xl bg-ira-primary hover:bg-ira-accent disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            )}
+          </form>
+
+          {/* Footer Attribution */}
+          <div className="px-3 py-1 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-[10px] text-gray-500 shrink-0">
+            <span>iRA Synergy Pvt. Ltd. • Price on Request</span>
+            <a
+              href={`mailto:${companyInfo.email}`}
+              className="hover:text-ira-primary font-medium"
+            >
+              {companyInfo.email}
+            </a>
+          </div>
+      </div>
+    </>
+  );
+}

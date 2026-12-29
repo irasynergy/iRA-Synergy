@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Shield, PlayCircle, BookOpen, Atom, Microscope, Building, Settings } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { solutions, getSolutionBySlug, getAllSolutionSlugs } from "@/data/solutions";
@@ -271,7 +270,6 @@ export default async function SolutionDetailPage({
 
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }

@@ -29,7 +29,6 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import ProductCard from "@/components/ProductCard";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -624,7 +623,6 @@ export default function ProductDetailClient({
         </div>
       </main>
       <Footer />
-      <WhatsAppButton />
 
       {/* Fullscreen Image Popup */}
       {isFullscreen && (

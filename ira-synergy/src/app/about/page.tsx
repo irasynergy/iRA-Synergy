@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ShieldCheck, Lightbulb, Leaf, Users, Handshake, Award, Target, Eye, Heart, Shield, FileCheck, Building2, Rocket, Briefcase, Package, MapPin, Flag } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import CTABanner from "@/components/CTABanner";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import CountUp from "@/components/ui/CountUp";
@@ -215,7 +214,6 @@ export default function AboutPage() {
         <CTABanner />
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }
