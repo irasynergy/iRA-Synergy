@@ -145,7 +145,8 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/db-uploads/db_extracted_Sanitary_Napkin_Vending_Machine_0.png"
+      "/images/products/sanitary-napkin-vending-machine/primary.png",
+      "/images/products/sanitary-napkin-vending-machine/left-angle.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -196,7 +197,11 @@ export const products: any[] = [
       "Made in India"
     ],
     "images": [
-      "/images/db-uploads/db_extracted_Smokeless_Bio_Medical_Waste_Incinerator_0.png"
+      "/images/db-uploads/db_extracted_Smokeless_Bio_Medical_Waste_Incinerator_0.png",
+      "/images/products/bio-medical-waste-incinerator/angle-2.jpg",
+      "/images/products/bio-medical-waste-incinerator/angle-3.jpg",
+      "/images/products/bio-medical-waste-incinerator/angle-4.jpg",
+      "/images/products/bio-medical-waste-incinerator/angle-5.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -332,7 +337,9 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/db-uploads/db_extracted_smart-vend-cloth-bag-vending-machine_0.png"
+      "/images/products/smart-cloth-bag-vending-machine/primary.png",
+      "/images/products/smart-cloth-bag-vending-machine/angle-2.png",
+      "/images/products/smart-cloth-bag-vending-machine/angle-3.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -578,7 +585,10 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/plastic-shredder-machine/primary.png"
+      "/images/products/plastic-shredder-machine/primary.png",
+      "/images/products/plastic-shredder-machine/angle-2.jpg",
+      "/images/products/plastic-shredder-machine/angle-3.jpg",
+      "/images/products/plastic-shredder-machine/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -717,8 +727,8 @@ export const products: any[] = [
     ],
     "certifications": [],
     "images": [
-      "/images/db-uploads/prod_Science Kit Lab_0_1788713119172_zexft.png",
       "/images/db-uploads/prod_Science Kit Lab_2_1788713119178_hrrtgd.png",
+      "/images/db-uploads/prod_Science Kit Lab_0_1788713119172_zexft.png",
       "/images/db-uploads/prod_Science Kit Lab_3_1788713119181_twlze.png"
     ],
     "price": "On Request",
@@ -848,8 +858,8 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/trommel-screening-machine-with-feeding-conveyor/primary.png",
-      "/images/products/trommel-screening-machine-with-feeding-conveyor/side-view.jpg"
+      "/images/products/trommel-screening-machine-with-feeding-conveyor/side-view.jpg",
+      "/images/products/trommel-screening-machine-with-feeding-conveyor/primary.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -909,9 +919,9 @@ export const products: any[] = [
     ],
     "certifications": [],
     "images": [
+      "/images/db-uploads/prod_ai-robotics-lab_2_1788713123296_mfxc1.png",
       "/images/db-uploads/prod_ai-robotics-lab_0_1788713123290_jf5qq9.jpg",
-      "/images/db-uploads/prod_ai-robotics-lab_1_1788713123293_ycr1xm.png",
-      "/images/db-uploads/prod_ai-robotics-lab_2_1788713123296_mfxc1.png"
+      "/images/db-uploads/prod_ai-robotics-lab_1_1788713123293_ycr1xm.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1077,7 +1087,10 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/generated/fresh-air-purifier-indoor-unit-0.jpg"
+      "/images/generated/fresh-air-purifier-indoor-unit-0.jpg",
+      "/images/products/fresh-air-purifier-indoor-unit/view-1.jpg",
+      "/images/products/fresh-air-purifier-indoor-unit/view-2.png",
+      "/images/products/fresh-air-purifier-indoor-unit/rear-view.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1130,7 +1143,11 @@ export const products: any[] = [
     ],
     "images": [
       "/images/products/plastic-baling-machine/1.jpeg",
-      "/images/generated/plastic-baling-machine-2.jpg"
+      "/images/generated/plastic-baling-machine-2.jpg",
+      "/images/products/plastic-baling-machine/angle-2.jpg",
+      "/images/products/plastic-baling-machine/angle-3.jpg",
+      "/images/products/plastic-baling-machine/angle-4.jpg",
+      "/images/products/plastic-baling-machine/angle-5.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1374,7 +1391,9 @@ export const products: any[] = [
       "Pollution Control Standard"
     ],
     "images": [
-      "/images/products/smoke-control-unit/primary.png"
+      "/images/products/smoke-control-unit/primary.png",
+      "/images/products/smoke-control-unit/orange-variant.jpg",
+      "/images/products/smoke-control-unit/pink-variant.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1670,7 +1689,10 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/biomass-gasifier-plant/primary.jpg"
+      "/images/products/biomass-gasifier-plant/primary.jpg",
+      "/images/products/biomass-gasifier-plant/angle-2.jpg",
+      "/images/products/biomass-gasifier-plant/angle-3.jpg",
+      "/images/products/biomass-gasifier-plant/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1698,13 +1720,57 @@ export const products: any[] = [
     ],
     "specs": [
       {
-        "label": "[{\"label\"",
-        "value": "\"Machine Type\", \"value\": \"Snacks & Beverage Smart Vending Machine\"}, {\"label\": \"Dimensions (H × W × D)\", \"value\": \"1830 × 900 × 790 mm\"}, {\"label\": \"Product Capacity\", \"value\": \"Up to 240 Items\"}, {\"label\": \"Tray Configuration\", \"value\": \"Configurable Adjustable Shelves\"}, {\"label\": \"Display\", \"value\": \"15–21\\\\\" HD Capacitive Touchscreen\"}, {\"label\": \"Power Supply\", \"value\": \"220–240 V AC, 50 Hz\"}, {\"label\": \"Cooling Temperature\", \"value\": \"4°C to 18°C Adjustable\"}, {\"label\": \"Payment Methods\", \"value\": \"UPI, QR, NFC, Debit/Credit Card, Optional Cash/Coin\"}, {\"label\": \"Body Material\", \"value\": \"Powder-Coated Mild Steel\"}, {\"label\": \"Lighting\", \"value\": \"LED Interior Illumination\"}, {\"label\": \"Application\", \"value\": \"Snacks, Beverages & Packaged Foods\"}]"
+        "label": "Machine Type",
+        "value": "Snacks & Beverage Smart Vending Machine"
+      },
+      {
+        "label": "Dimensions (H × W × D)",
+        "value": "1830 × 900 × 790 mm"
+      },
+      {
+        "label": "Product Capacity",
+        "value": "Up to 240 Items"
+      },
+      {
+        "label": "Tray Configuration",
+        "value": "Configurable Adjustable Shelves"
+      },
+      {
+        "label": "Display",
+        "value": "15–21\" HD Capacitive Touchscreen"
+      },
+      {
+        "label": "Power Supply",
+        "value": "220–240 V AC, 50 Hz"
+      },
+      {
+        "label": "Cooling Temperature",
+        "value": "4°C to 18°C Adjustable"
+      },
+      {
+        "label": "Payment Methods",
+        "value": "UPI, QR, NFC, Debit/Credit Card, Optional Cash/Coin"
+      },
+      {
+        "label": "Body Material",
+        "value": "Powder-Coated Mild Steel"
+      },
+      {
+        "label": "Lighting",
+        "value": "LED Interior Illumination"
+      },
+      {
+        "label": "Application",
+        "value": "Snacks, Beverages & Packaged Foods"
       }
     ],
     "certifications": [],
     "images": [
-      "/images/db-uploads/prod_Snacks & Beverage Vending Machine_0_1788713130571_ihwyem.png"
+      "/images/db-uploads/prod_Snacks & Beverage Vending Machine_0_1788713130571_ihwyem.png",
+      "/images/products/snacks-beverage-vending-machine/angle-2.jpg",
+      "/images/products/snacks-beverage-vending-machine/angle-3.jpg",
+      "/images/products/snacks-beverage-vending-machine/angle-4.jpg",
+      "/images/products/snacks-beverage-vending-machine/angle-5.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1840,7 +1906,9 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/pet-bottle-crusher/primary.png"
+      "/images/products/pet-bottle-crusher/primary.png",
+      "/images/products/pet-bottle-crusher/angle-2.png",
+      "/images/products/pet-bottle-crusher/angle-3.png"
     ],
     "price": "On Request",
     "inStock": true,
@@ -2271,12 +2339,62 @@ export const products: any[] = [
       "Container-Based Plug-and-Play Digital Library",
       "20–25 Student Seating Capacity",
       "10–12 Computer Workstations",
-      "75\\ Interactive HD Digital Panel,800–1000 Books & Digital Learning Resources,STEM & E-Learning Ready Infrastructure,High-Speed Internet Ready Setup,Solar Power Backup with LiFePO₄ Battery,Air-Conditioned Reading & Learning Space,Modular Wooden Bookshelves & Ergonomic Furniture"
+      "75\" Interactive HD Digital Panel",
+      "800–1000 Books & Digital Learning Resources",
+      "STEM & E-Learning Ready Infrastructure",
+      "High-Speed Internet Ready Setup",
+      "Solar Power Backup with LiFePO₄ Battery",
+      "Air-Conditioned Reading & Learning Space",
+      "Modular Wooden Bookshelves & Ergonomic Furniture"
     ],
     "specs": [
       {
-        "label": "[{\"label\"",
-        "value": "\"Container Size\", \"value\": \"20 ft × 8 ft × 8.5 ft\"}, {\"label\": \"Dimensions\", \"value\": \"6058 × 2438 × 2591 mm\"}, {\"label\": \"Structure\", \"value\": \"Mild Steel (MS) Frame\"}, {\"label\": \"Wall & Roof\", \"value\": \"PUF Insulated Panels\"}, {\"label\": \"Flooring\", \"value\": \"Anti-Skid Vinyl Flooring\"}, {\"label\": \"Seating Capacity\", \"value\": \"20–25 Students\"}, {\"label\": \"Computer Systems\", \"value\": \"10–12 Desktop Computers\"}, {\"label\": \"Interactive Display\", \"value\": \"75\\\\\" 4K HD Smart Panel\"}, {\"label\": \"Books Capacity\", \"value\": \"800–1000 Books\"}, {\"label\": \"Power Backup\", \"value\": \"2.5–3 kW Solar with 5–6 kWh LiFePO₄ Battery\"}, {\"label\": \"Air Conditioning\", \"value\": \"1.5 Ton Split AC\"}, {\"label\": \"Application\", \"value\": \"Digital Library, Smart Classroom & Computer Lab\"}]"
+        "label": "Container Size",
+        "value": "20 ft × 8 ft × 8.5 ft"
+      },
+      {
+        "label": "Dimensions",
+        "value": "6058 × 2438 × 2591 mm"
+      },
+      {
+        "label": "Structure",
+        "value": "Mild Steel (MS) Frame"
+      },
+      {
+        "label": "Wall & Roof",
+        "value": "PUF Insulated Panels"
+      },
+      {
+        "label": "Flooring",
+        "value": "Anti-Skid Vinyl Flooring"
+      },
+      {
+        "label": "Seating Capacity",
+        "value": "20–25 Students"
+      },
+      {
+        "label": "Computer Systems",
+        "value": "10–12 Desktop Computers"
+      },
+      {
+        "label": "Interactive Display",
+        "value": "75\" 4K HD Smart Panel"
+      },
+      {
+        "label": "Books Capacity",
+        "value": "800–1000 Books"
+      },
+      {
+        "label": "Power Backup",
+        "value": "2.5–3 kW Solar with 5–6 kWh LiFePO₄ Battery"
+      },
+      {
+        "label": "Air Conditioning",
+        "value": "1.5 Ton Split AC"
+      },
+      {
+        "label": "Application",
+        "value": "Digital Library, Smart Classroom & Computer Lab"
       }
     ],
     "certifications": [],
@@ -2649,7 +2767,10 @@ export const products: any[] = [
     ],
     "certifications": [],
     "images": [
-      "/images/db-uploads/prod_rotary-drum-composter-machine_0_1788713137119_b0zjff.png"
+      "/images/db-uploads/prod_rotary-drum-composter-machine_0_1788713137119_b0zjff.png",
+      "/images/products/rotary-drum-composter-machine/angle-2.jpg",
+      "/images/products/rotary-drum-composter-machine/angle-3.jpg",
+      "/images/products/rotary-drum-composter-machine/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -3161,7 +3282,10 @@ export const products: any[] = [
       "CE Marking"
     ],
     "images": [
-      "/images/db-uploads/db_extracted_E_Cart_for_Garbage_0.png"
+      "/images/db-uploads/db_extracted_E_Cart_for_Garbage_0.png",
+      "/images/products/e-cart-for-garbage/angle-2.jpg",
+      "/images/products/e-cart-for-garbage/angle-3.jpg",
+      "/images/products/e-cart-for-garbage/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
