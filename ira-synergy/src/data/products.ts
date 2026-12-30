@@ -1039,8 +1039,7 @@ export const products: any[] = [
     ],
     "images": [
       "/images/generated/pure-water-atm-0.jpg",
-      "/images/generated/pure-water-atm-1.jpg",
-      "/images/generated/pure-water-atm-2.jpg"
+      "/images/generated/pure-water-atm-1.jpg"
     ],
     "price": "On Request",
     "inStock": true,
