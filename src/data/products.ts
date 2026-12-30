@@ -73,7 +73,10 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/db-uploads/db_extracted_Automatic_Organic_Food_Waste_Composter_Machine_0.png"
+      "/images/db-uploads/db_extracted_Automatic_Organic_Food_Waste_Composter_Machine_0.png",
+      "/images/products/automatic-organic-food-waste-compost-machine/angle-2.jpg",
+      "/images/products/automatic-organic-food-waste-compost-machine/angle-3.jpg",
+      "/images/products/automatic-organic-food-waste-compost-machine/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -663,8 +666,9 @@ export const products: any[] = [
     ],
     "images": [
       "/images/products/solid_incinerator/primary.png",
-      "/images/generated/solid-waste-incinerator-1.jpg",
-      "/images/generated/solid-waste-incinerator-2.jpg"
+      "/images/products/solid_incinerator/angle-2.jpg",
+      "/images/products/solid_incinerator/angle-3.jpg",
+      "/images/products/solid_incinerator/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1088,8 +1092,6 @@ export const products: any[] = [
     ],
     "images": [
       "/images/generated/fresh-air-purifier-indoor-unit-0.jpg",
-      "/images/products/fresh-air-purifier-indoor-unit/view-1.jpg",
-      "/images/products/fresh-air-purifier-indoor-unit/view-2.png",
       "/images/products/fresh-air-purifier-indoor-unit/rear-view.png"
     ],
     "price": "On Request",
@@ -1143,7 +1145,6 @@ export const products: any[] = [
     ],
     "images": [
       "/images/products/plastic-baling-machine/1.jpeg",
-      "/images/generated/plastic-baling-machine-2.jpg",
       "/images/products/plastic-baling-machine/angle-2.jpg",
       "/images/products/plastic-baling-machine/angle-3.jpg",
       "/images/products/plastic-baling-machine/angle-4.jpg",
@@ -1340,8 +1341,7 @@ export const products: any[] = [
       "/images/generated/plastic-shredder-machine-0.jpg",
       "/images/generated/plastic-shredder-machine-1.jpg",
       "/images/generated/plastic-shredder-machine-2.jpg",
-      "/images/generated/plastic-shredder-machine-3.jpg",
-      "/images/db-uploads/prod_plastic-shredder-machine_4_1784313503823_01kt23.png"
+      "/images/generated/plastic-shredder-machine-3.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -3198,8 +3198,7 @@ export const products: any[] = [
     "images": [
       "/images/generated/solar-powered-outdoor-air-purifier-0.jpg",
       "/images/generated/solar-powered-outdoor-air-purifier-1.jpg",
-      "/images/generated/solar-powered-outdoor-air-purifier-2.jpg",
-      "/images/generated/solar-powered-outdoor-air-purifier-3.jpg"
+      "/images/generated/solar-powered-outdoor-air-purifier-2.jpg"
     ],
     "price": "On Request",
     "inStock": true,
