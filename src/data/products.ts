@@ -919,7 +919,7 @@ export const products: any[] = [
     ],
     "certifications": [],
     "images": [
-      "/images/db-uploads/prod_ai-robotics-lab_2_1788713123296_mfxc1.png",
+      "/images/products/ai-robotics-lab/primary.png",
       "/images/db-uploads/prod_ai-robotics-lab_0_1788713123290_jf5qq9.jpg",
       "/images/db-uploads/prod_ai-robotics-lab_1_1788713123293_ycr1xm.png"
     ],
@@ -1470,7 +1470,11 @@ export const products: any[] = [
     "certifications": [],
     "images": [
       "/images/products/solid-waste-incinerator-with-smoke-control-system/primary.png",
-      "/images/generated/solid-waste-incinerator-with-smoke-control-system-0.jpg"
+      "/images/products/solid-waste-incinerator-with-smoke-control-system/angle-2.jpg",
+      "/images/products/solid-waste-incinerator-with-smoke-control-system/angle-3.jpg",
+      "/images/products/solid-waste-incinerator-with-smoke-control-system/angle-4.jpg",
+      "/images/products/solid-waste-incinerator-with-smoke-control-system/angle-5.jpg",
+      "/images/products/solid-waste-incinerator-with-smoke-control-system/angle-6.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -1969,8 +1973,7 @@ export const products: any[] = [
     "images": [
       "/images/generated/containerized-bio-gas-plant-0.jpg",
       "/images/generated/containerized-bio-gas-plant-3.jpg",
-      "/images/generated/containerized-bio-gas-plant-4.jpg",
-      "/images/generated/containerized-bio-gas-plant-2.jpg"
+      "/images/generated/containerized-bio-gas-plant-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -2044,8 +2047,7 @@ export const products: any[] = [
     "images": [
       "/images/products/e_toilet/2.jpeg",
       "/images/products/e_toilet/3.jpeg",
-      "/images/products/e_toilet/4.jpeg",
-      "/images/products/e_toilet/5.jpeg"
+      "/images/products/e_toilet/4.jpeg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -2706,7 +2708,11 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/dead-animal-solid-waste-incinerator/primary.png"
+      "/images/products/dead-animal-solid-waste-incinerator/angle-2.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/primary.png",
+      "/images/products/dead-animal-solid-waste-incinerator/angle-3.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/angle-4.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/angle-5.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -2848,7 +2854,10 @@ export const products: any[] = [
       "NABL Certification"
     ],
     "images": [
-      "/images/products/waste_machinery/6_2.png"
+      "/images/products/waste_machinery/6_2.png",
+      "/images/products/fuel-free-solid-waste-incinerator/angle-2.jpg",
+      "/images/products/fuel-free-solid-waste-incinerator/angle-3.jpg",
+      "/images/products/fuel-free-solid-waste-incinerator/angle-4.jpg"
     ],
     "price": "On Request",
     "inStock": true,
@@ -3020,8 +3029,7 @@ export const products: any[] = [
     ],
     "images": [
       "/images/generated/smart-pole-1.jpg",
-      "/images/generated/smart-pole-2.jpg",
-      "/images/generated/smart-pole-3.jpg"
+      "/images/generated/smart-pole-2.jpg"
     ],
     "price": "On Request",
     "inStock": true,
