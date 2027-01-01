@@ -25,6 +25,15 @@ const categoryColors: Record<string, string> = {
   "Education": "bg-cat-education",
 };
 
+const badgeStyles: Record<string, string> = {
+  "IRA'S Learn": "bg-blue-700/90 text-white",
+  "IRA'S Eco": "bg-emerald-600/90 text-white",
+  "IRA'S Renew": "bg-amber-600/90 text-white",
+  "IRA'S Care": "bg-rose-600/90 text-white",
+  "IRA'S PlayFit": "bg-teal-600/90 text-white",
+  "IRA'S Urban": "bg-slate-800/90 text-white",
+};
+
 export default function Products() {
   const { products } = useProducts();
   const [activeCategory, setActiveCategory] = useState("All");
@@ -98,7 +107,11 @@ export default function Products() {
 
                       {/* Badge */}
                       {product.badge && (
-                        <span className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full text-xs font-bold bg-white text-gray-900 shadow-md">
+                        <span
+                          className={`absolute top-4 right-4 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide shadow-md backdrop-blur-sm ${
+                            badgeStyles[product.badge] || "bg-ira-primary/90 text-white"
+                          }`}
+                        >
                           {product.badge}
                         </span>
                       )}

@@ -80,7 +80,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Best Seller",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "ev-rickshaw"
     ],
@@ -153,7 +153,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Public Health",
+    "badge": "IRA'S Care",
     "relatedProductSlugs": []
   },
   {
@@ -208,7 +208,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "ISO Certified",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "organic-waste-composter",
       "ev-rickshaw"
@@ -267,7 +267,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Modern Design",
+    "badge": "IRA'S Care",
     "relatedProductSlugs": [
       "solar-smart-bench"
     ]
@@ -277,7 +277,7 @@ export const products: any[] = [
     "slug": "smart-vend-cloth-bag-vending-machine",
     "originalDbSlug": "smart-vend-cloth-bag-vending-machine",
     "name": "Smart Cloth Bag Vending Machine",
-    "category": "Smart City",
+    "category": "Public Health",
     "description": "The Smart Vend Cloth Bag Vending Machine is a smart, automatic public utility kiosk designed to dispense reusable, eco-friendly cloth and jute bags. Featuring a touch-screen user interface, IoT connectivity for real-time stock monitoring, and multiple payment options (coins, notes, or digital UPI), it provides a convenient alternative to single-use plastics in retail markets, malls, schools, and transit hubs.",
     "shortDescription": "IoT-enabled automatic cloth bag vending machine with touch-screen and UPI payment options",
     "features": [
@@ -346,7 +346,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Eco-Friendly",
+    "badge": "IRA'S Care",
     "relatedProductSlugs": [
       "sanitary-pad-vending-machine"
     ]
@@ -434,7 +434,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Renew"
   },
   {
     "id": "p-1782386401733",
@@ -522,7 +523,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S PlayFit"
   },
   {
     "id": "p-1782491319407",
@@ -595,7 +597,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-12",
@@ -672,7 +675,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Next Generation",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "bio-medical-waste-incinerator"
     ]
@@ -682,7 +685,7 @@ export const products: any[] = [
     "slug": "science-kit-lab",
     "originalDbSlug": "Science Kit Lab",
     "name": "Science Kit Lab",
-    "category": "Smart City",
+    "category": "Education",
     "description": "The Science Kit Lab is a comprehensive, state-of-the-art interactive experiential learning laboratory solution designed for primary, middle, and secondary schools. Aligned with NEP 2020, CBSE, ICSE, and state board educational curricula, it includes all core experimental equipment, apparatus, glassware, chemicals, and interactive models across Physics, Chemistry, Biology, and Mathematics.\n\nEquipped with teacher demonstration kits, individual student experimentation trays, comprehensive laboratory safety manuals, and digital multimedia lesson guides, the Science Kit Lab empowers students to develop scientific temper, critical inquiry, and analytical reasoning through practical hands-on experimentation.",
     "shortDescription": "Comprehensive, NEP 2020-compliant hands-on science lab kits covering Physics, Chemistry, Biology, and Math for Classes 1 to 12.",
     "features": [
@@ -737,7 +740,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Learn"
   },
   {
     "id": "p-33",
@@ -790,7 +794,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Smart Infrastructure",
+    "badge": "IRA'S Urban",
     "relatedProductSlugs": [
       "solar-smart-bench"
     ]
@@ -867,14 +871,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1788174183507",
     "slug": "ai-robotics-lab",
     "originalDbSlug": "ai-robotics-lab",
     "name": "AI & Robotics Lab",
-    "category": "Smart City",
+    "category": "Education",
     "description": "The AI & Robotics Lab is an advanced, future-ready STEAM educational setup engineered to introduce school and college students to Artificial Intelligence, Robotics, Machine Learning, Computer Vision, and the Internet of Things (IoT).\n\nThe lab provides a complete learning ecosystem featuring programmable robotic hardware kits, microcontroller developer platforms (Arduino, ESP32, Raspberry Pi), AI vision sensor cameras, robotic arms, obstacle-avoidance rovers, and coding software interfaces (Scratch, Block-based, Python, and C++). Designed to foster 21st-century problem-solving, algorithmic thinking, and competitive robotics readiness.",
     "shortDescription": "Turnkey Artificial Intelligence, Robotics, and IoT education lab with programmable hardware kits, sensors, and structured curricula.",
     "features": [
@@ -929,14 +934,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Learn"
   },
   {
     "id": "p-1788174248645",
     "slug": "smart-reading-room-digital-library",
     "originalDbSlug": "Smart  reading room & digital library",
     "name": "Smart Reading Room & Digital Library",
-    "category": "Smart City",
+    "category": "Education",
     "description": "The Smart Reading Room & Digital Library is a modern technology-driven educational space that transforms traditional institutional libraries into interactive digital learning centers. Designed for schools, colleges, municipal centers, and rural community hubs, it provides instant access to hundreds of thousands of digital books, academic journals, interactive encyclopedias, multimedia lectures, and competitive examination resources.\n\nThe turnkey solution includes high-definition touch display kiosks, student e-reader stations, cloud library management software (Koha/custom LMS), high-speed Wi-Fi networking, ergonomic library furniture, and dedicated digital archiving systems.",
     "shortDescription": "Turnkey digital library and smart reading room solution with digital terminals, cloud LMS, e-books, and ergonomic learning infrastructure.",
     "features": [
@@ -990,7 +996,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Learn"
   },
   {
     "id": "p-19",
@@ -1043,7 +1050,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Public Health",
+    "badge": "IRA'S Care",
     "relatedProductSlugs": [
       "e-toilet"
     ]
@@ -1095,7 +1102,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Public Health",
+    "badge": "IRA'S Care",
     "relatedProductSlugs": [
       "solar-smart-air-purifier-outdoor-unit"
     ]
@@ -1151,7 +1158,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Industrial Grade",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "plastic-grinder-machine",
       "plastic-shredder-machine"
@@ -1201,7 +1208,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "New",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "smart-city-bus-shelter"
     ]
@@ -1211,7 +1218,7 @@ export const products: any[] = [
     "slug": "atal-tinkering-lab",
     "originalDbSlug": "Atal  Tinkering Lab",
     "name": "Atal Tinkering Lab (ATL)",
-    "category": "Smart City",
+    "category": "Education",
     "description": "The Atal Tinkering Lab (ATL) is an all-inclusive, turnkey educational innovation workspace setup strictly compliant with NITI Aayog's Atal Innovation Mission (AIM) specifications. Designed to foster curiosity, creativity, and imagination in young minds, ATL equips schools with modern technological tools including 3D printers, rapid prototyping equipment, robotics kits, sensors, IoT devices, electronic workstations, and mechanical hand tools.\n\nOur ATL package covers everything required for successful grant implementation: site inspection, customized laboratory layout design, supply of official AIM Package-1, Package-2, Package-3, and Package-4 equipment, comprehensive teacher training, curriculum materials, and ongoing mentor support for national science challenges.",
     "shortDescription": "Complete NITI Aayog AIM-compliant Atal Tinkering Lab setup with 3D printers, robotics kits, IoT modules, and teacher training.",
     "features": [
@@ -1264,7 +1271,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Learn"
   },
   {
     "id": "p-29",
@@ -1344,7 +1352,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "High Torque",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "plastic-baling-machine",
       "plastic-grinder-machine"
@@ -1396,7 +1404,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Eco-Friendly",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "solid-waste-incinerator",
       "bio-medical-waste-incinerator"
@@ -1477,7 +1485,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1782388363078",
@@ -1699,14 +1708,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1788174362907",
     "slug": "snacks-beverage-vending-machine",
     "originalDbSlug": "Snacks & Beverage Vending Machine",
     "name": "Snacks & Beverage Vending Machine",
-    "category": "Smart City",
+    "category": "Public Health",
     "description": "The IRA Synergy Snacks & Beverage Vending Machine is a next-generation automated retail solution designed for offices, campuses, shopping malls, hospitals, and public spaces. Built with a premium powder-coated mild steel body and HD capacitive touchscreen, it delivers a reliable and user-friendly vending experience for snacks, beverages, and packaged food.\n\nThe machine features intelligent dispensing sensors, adjustable product trays, energy-efficient refrigeration, and support for multiple cashless payment methods including UPI, QR, NFC, and bank cards. Its commercial-grade construction ensures high durability, low maintenance, and consistent performance in high-traffic environments.",
     "shortDescription": "A smart, fully automated snacks and beverage vending machine with touchscreen controls, cashless payments, refrigerated storage, and configurable multi-product dispensing.",
     "features": [
@@ -1777,14 +1787,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Care"
   },
   {
     "id": "p-1788174390924",
     "slug": "plastic-waste-interlock-pavement-block-plant",
     "originalDbSlug": "PLASTIC WASTE INTERLOCK PAVEMENT BLOCK  PLANT",
     "name": "Plastic Waste Interlock Pavement Block Plant",
-    "category": "Smart City",
+    "category": "Waste Management",
     "description": "The iRA's ECO Plastic Waste Interlock Pavement Block Plant is an integrated waste management solution designed for recycling plastic waste into high-strength interlocking paving blocks. The plant combines plastic grinding, material mixing, extrusion, die pressing, and curing into a continuous production workflow for efficient and sustainable manufacturing.\n\nBuilt with heavy-duty steel construction and energy-efficient machinery, it delivers reliable performance, high productivity, and consistent block quality, making it ideal for municipal recycling projects, plastic recycling plants, and industrial waste processing facilities.",
     "shortDescription": "A complete plastic waste recycling plant that converts plastic waste into durable interlocking pavement blocks through grinding, mixing, extrusion, and hydraulic molding.",
     "features": [
@@ -1862,7 +1873,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-31",
@@ -1915,7 +1927,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Recycling",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "plastic-grinder-machine"
     ],
@@ -1926,7 +1938,7 @@ export const products: any[] = [
     "slug": "containerized-bio-gas-plant",
     "originalDbSlug": "containerized-bio-gas-plant",
     "name": "Containerized Bio-Gas Plant",
-    "category": "Renewable Energy",
+    "category": "Waste Management",
     "description": "The Containerized Bio-Gas Plant provides a decentralized, plug-and-play solution for organic waste management and renewable energy generation. Built within standard shipping containers, it converts food and agricultural waste into clean biogas and nutrient-rich liquid fertilizer. It features automated feeding, gas scrubbing, and smart monitoring for efficient, odor-free operation.",
     "shortDescription": "Plug-and-play modular biogas plant in a shipping container",
     "features": [
@@ -1976,7 +1988,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Renewable Energy",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "organic-waste-composter"
     ],
@@ -2050,7 +2062,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Care"
   },
   {
     "id": "p-1782298614401",
@@ -2117,7 +2130,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Waste Management",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": []
   },
   {
@@ -2192,7 +2205,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Urban"
   },
   {
     "id": "p-21",
@@ -2247,7 +2261,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "New",
+    "badge": "IRA'S Care",
     "relatedProductSlugs": [
       "container-kitchen",
       "portable-community-kitchen"
@@ -2326,14 +2340,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1788174306205",
     "slug": "portable-digital-library",
     "originalDbSlug": "Portable Digital Library",
     "name": "Portable Digital Library",
-    "category": "Smart City",
+    "category": "Education",
     "description": "The IRA Portable Digital Library is a modern smart school infrastructure solution designed to deliver quality digital education in schools, rural communities, and educational campuses. Built inside a durable 20 ft container, it integrates a digital library, computer laboratory, interactive classroom, and reading space within a single portable unit.\n\nEquipped with computers, an interactive display, bookshelves, internet-ready infrastructure, solar backup, air conditioning, and ergonomic furniture, the library enables immersive learning while requiring minimal civil work for installation. It is ideal for government schools, CSR initiatives, and digital literacy programs.",
     "shortDescription": "A container-based portable digital library that combines a smart classroom, computer lab, e-library, and STEM learning space into a fully equipped plug-and-play educational unit.",
     "features": [
@@ -2404,14 +2419,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Learn"
   },
   {
     "id": "p-8",
     "slug": "solar-smart-bench",
     "originalDbSlug": "solar-smart-bench",
     "name": "Smart Solar Bench",
-    "category": "Smart City",
+    "category": "Renewable Energy",
     "description": "The Solar Smart Bench is a next-generation urban seating solution that brings connectivity and renewable energy to public spaces. Fully powered by integrated solar panels, it provides free Wi-Fi, wireless device charging, USB ports, and atmospheric sensors. Designed with durable, weather-resistant materials, it's perfect for parks, university campuses, smart city squares, and corporate campuses.",
     "shortDescription": "Solar-powered smart seating with Wi-Fi & USB charging",
     "features": [
@@ -2465,7 +2481,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Smart City",
+    "badge": "IRA'S Renew",
     "relatedProductSlugs": [],
     "brochureUrl": "/downloads/brochure_smart-solar-bench.pdf"
   },
@@ -2536,7 +2552,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Fitness",
+    "badge": "IRA'S PlayFit",
     "relatedProductSlugs": []
   },
   {
@@ -2716,14 +2732,15 @@ export const products: any[] = [
     "price": "On Request",
     "inStock": true,
     "relatedProductSlugs": [],
-    "brochureUrl": "/downloads/brochure_dead-animal-solid-waste-incinerator.pdf"
+    "brochureUrl": "/downloads/brochure_dead-animal-solid-waste-incinerator.pdf",
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1787610631259",
     "slug": "rotary-drum-composter-machine",
     "originalDbSlug": "rotary-drum-composter-machine",
     "name": "Rotary Drum Composter Machine",
-    "category": "Smart City",
+    "category": "Waste Management",
     "description": "The Rotary Drum Composter Machine is a continuous, high-efficiency aerobic composting system designed to treat organic wet waste, horticultural waste, food scraps, and agricultural residues. Featuring a heavy-duty cylindrical rotating drum with internal lifting vanes, the machine ensures continuous mixing, aeration, and moisture distribution.\n\nThe constant thermophilic reaction inside the drum accelerates decomposition, destroying pathogens and weed seeds within 10 to 14 days while eliminating foul odors through controlled air circulation and bio-filtration. It represents an energy-efficient, robust decentralized composting solution for housing societies, hotels, educational campuses, temple complexes, and smart municipalities.",
     "shortDescription": "High-efficiency rotating drum aerobic composter for converting food and municipal wet waste into rich organic compost in 10-14 days.",
     "features": [
@@ -2779,7 +2796,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-16",
@@ -2860,7 +2878,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Heavy Duty",
+    "badge": "IRA'S Eco",
     "relatedProductSlugs": [
       "solid-waste-incinerator"
     ],
@@ -2922,7 +2940,8 @@ export const products: any[] = [
     "inStock": true,
     "relatedProductSlugs": [
       "solar-smart-bench"
-    ]
+    ],
+    "badge": "IRA'S Renew"
   },
   {
     "id": "p-1782495515311",
@@ -3032,7 +3051,7 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "badge": "Renewable Energy",
+    "badge": "IRA'S Urban",
     "relatedProductSlugs": []
   },
   {
@@ -3113,14 +3132,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1782386479677",
     "slug": "solar-powered-outdoor-air-purifier",
     "originalDbSlug": "solar-powered-outdoor-air-purifier",
     "name": "Solar Powered Outdoor Air Purifier",
-    "category": "Renewable Energy",
+    "category": "Public Health",
     "description": "The Solar Powered Outdoor Air Purifier is a sustainable air quality improvement solution designed to reduce outdoor air pollution in urban environments. Powered by high-efficiency solar panels with optional battery backup, the purifier delivers continuous filtration without depending on the electrical grid.\n\nIts advanced multi-stage filtration technology combines Pre-Filter, HEPA Filter, and Activated Carbon Filter to effectively remove particulate matter, smoke, dust, odors, and harmful pollutants. Optional real-time AQI monitoring provides live air quality information, enabling cities and organizations to monitor environmental conditions.\n\nManufactured using weather-resistant materials and designed for continuous outdoor operation, the EcoAir system supports cleaner public spaces while contributing to Smart City and green infrastructure initiatives.",
     "shortDescription": "The Solar Powered Outdoor Air Purifier is an intelligent outdoor air purification system that operates entirely on renewable solar energy. Equipped with a multi-stage filtration system, it removes dust, smoke, PM2.5, PM10, and harmful airborne pollutants, making it ideal for Smart Cities, parks, transportation hubs, and public spaces.",
     "features": [
@@ -3201,14 +3221,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Care"
   },
   {
     "id": "p-1788174418707",
     "slug": "e-cart-for-garbage",
     "originalDbSlug": "E Cart for Garbage",
     "name": "E Cart for Garbage",
-    "category": "Smart City",
+    "category": "Waste Management",
     "description": "The iRA's ECO Electric Garbage Collection E-Cart is a compact and high-performance waste management vehicle built for municipalities, industrial campuses, institutions, and smart city sanitation programs. Its electric drive delivers silent operation, zero tailpipe emissions, and low operating costs while ensuring reliable daily waste collection.\n\nConstructed with a heavy-duty steel waste container, ergonomic driver cabin, and weather-resistant body, the E-Cart supports hygienic collection of wet and dry waste with excellent maneuverability in urban and semi-urban environments.",
     "shortDescription": "A 100% electric garbage collection E-Cart designed for efficient, low-noise, and eco-friendly door-to-door waste transportation.",
     "features": [
@@ -3295,14 +3316,15 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Eco"
   },
   {
     "id": "p-1788174267755",
     "slug": "earthquake-safety-lab",
     "originalDbSlug": "Earthquake  Safety Lab",
     "name": "Earthquake Safety Lab",
-    "category": "Smart City",
+    "category": "Education",
     "description": "The IRA Earthquake Safety Lab is a comprehensive educational laboratory designed for schools, engineering institutes, ATL labs, and science centers. It enables students to understand seismic waves, structural behavior, earthquake-resistant construction, and emergency response through practical demonstrations using shake tables, structural models, seismometers, and safety training modules.\n\nThe lab combines engineering prototypes, retrofitting demonstrations, Richter scale studies, seismic zone mapping, and disaster awareness activities to build critical thinking, innovation, and life-saving preparedness skills in an engaging learning environment.",
     "shortDescription": "An interactive STEM laboratory that teaches earthquake science, seismic engineering, structural resilience, and disaster preparedness through hands-on experiments and real-world safety simulations.",
     "features": [
@@ -3369,7 +3391,8 @@ export const products: any[] = [
     ],
     "price": "On Request",
     "inStock": true,
-    "relatedProductSlugs": []
+    "relatedProductSlugs": [],
+    "badge": "IRA'S Learn"
   }
 ];
 

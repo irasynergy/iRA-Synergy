@@ -20,6 +20,15 @@ const indicatorColors: Record<string, string> = {
   "bg-indigo-700": "bg-indigo-600",
 };
 
+const badgeStyles: Record<string, string> = {
+  "IRA'S Learn": "bg-blue-700/90 text-white",
+  "IRA'S Eco": "bg-emerald-600/90 text-white",
+  "IRA'S Renew": "bg-amber-600/90 text-white",
+  "IRA'S Care": "bg-rose-600/90 text-white",
+  "IRA'S PlayFit": "bg-teal-600/90 text-white",
+  "IRA'S Urban": "bg-slate-800/90 text-white",
+};
+
 export const revalidate = 0;
 export const dynamicParams = true;
 
@@ -151,7 +160,11 @@ export default async function SolutionDetailPage({
                           className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                         />
                         {product.badge && (
-                          <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-ira-accent text-white uppercase tracking-wider shadow-sm">
+                          <span
+                            className={`absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wide shadow-sm backdrop-blur-sm ${
+                              badgeStyles[product.badge] || "bg-ira-primary/90 text-white"
+                            }`}
+                          >
                             {product.badge}
                           </span>
                         )}

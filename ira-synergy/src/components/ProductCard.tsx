@@ -17,6 +17,12 @@ const categoryIcons: Record<string, React.ElementType> = {
 };
 
 const badgeStyles: Record<string, string> = {
+  "IRA'S Learn": "bg-blue-700/90 text-white",
+  "IRA'S Eco": "bg-emerald-600/90 text-white",
+  "IRA'S Renew": "bg-amber-600/90 text-white",
+  "IRA'S Care": "bg-rose-600/90 text-white",
+  "IRA'S PlayFit": "bg-teal-600/90 text-white",
+  "IRA'S Urban": "bg-slate-800/90 text-white",
   "GeM Listed": "bg-blue-600 text-white",
   "Government Approved": "bg-ira-primary-dark text-white",
   "Best Seller": "bg-ira-accent text-white",
@@ -41,6 +47,15 @@ export default function ProductCard({ product }: { product: Product }) {
     >
       {/* Image Section */}
       <div className="relative h-28 sm:h-40 bg-gray-50 overflow-hidden border-b border-gray-100">
+        {product.badge && (
+          <span
+            className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wide shadow-sm backdrop-blur-sm ${
+              badgeStyles[product.badge] || "bg-ira-primary/90 text-white"
+            }`}
+          >
+            {product.badge}
+          </span>
+        )}
         {product.images && product.images.length > 0 ? (
           <Image
             src={product.images[0]}

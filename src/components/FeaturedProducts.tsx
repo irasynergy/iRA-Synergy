@@ -9,6 +9,15 @@ import { getFeaturedProducts } from "@/data/products";
 
 import { useProducts } from "@/components/ProductsProvider";
 
+const badgeStyles: Record<string, string> = {
+  "IRA'S Learn": "bg-blue-700/90 text-white",
+  "IRA'S Eco": "bg-emerald-600/90 text-white",
+  "IRA'S Renew": "bg-amber-600/90 text-white",
+  "IRA'S Care": "bg-rose-600/90 text-white",
+  "IRA'S PlayFit": "bg-teal-600/90 text-white",
+  "IRA'S Urban": "bg-slate-800/90 text-white",
+};
+
 export default function FeaturedProducts() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -72,6 +81,15 @@ export default function FeaturedProducts() {
                   {/* Product Image Area */}
                   <div className="h-40 bg-gray-50 relative overflow-hidden">
                     <div className="absolute inset-0 bg-ira-primary/5 group-hover:bg-transparent transition-colors z-10 pointer-events-none" />
+                    {product.badge && (
+                      <span
+                        className={`absolute top-2 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide shadow-sm backdrop-blur-sm ${
+                          badgeStyles[product.badge] || "bg-ira-primary/90 text-white"
+                        }`}
+                      >
+                        {product.badge}
+                      </span>
+                    )}
                     {product.images && product.images.length > 0 && (
                       <img 
                         src={product.images[0]} 

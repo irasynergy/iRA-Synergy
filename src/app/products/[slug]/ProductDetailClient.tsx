@@ -46,6 +46,15 @@ const categoryIcons: Record<string, React.ElementType> = {
   "Education": GraduationCap,
 };
 
+const badgeStyles: Record<string, string> = {
+  "IRA'S Learn": "bg-blue-700/90 text-white",
+  "IRA'S Eco": "bg-emerald-600/90 text-white",
+  "IRA'S Renew": "bg-amber-600/90 text-white",
+  "IRA'S Care": "bg-rose-600/90 text-white",
+  "IRA'S PlayFit": "bg-teal-600/90 text-white",
+  "IRA'S Urban": "bg-slate-800/90 text-white",
+};
+
 // FAQ data per category
 const categoryFAQs: Record<string, { q: string; a: string }[]> = {
   "Smart City": [
@@ -203,6 +212,15 @@ export default function ProductDetailClient({
               <ScrollReveal variant="left">
                 {/* Main Image */}
                 <div className="relative bg-white rounded-xl border border-gray-200 overflow-hidden mb-3 group">
+                  {product.badge && (
+                    <span
+                      className={`absolute top-3 right-3 z-20 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wide shadow-sm backdrop-blur-sm ${
+                        badgeStyles[product.badge] || "bg-ira-primary/90 text-white"
+                      }`}
+                    >
+                      {product.badge}
+                    </span>
+                  )}
 
                   <div 
                     className="aspect-[4/3] flex items-center justify-center p-6 overflow-hidden cursor-crosshair relative"
