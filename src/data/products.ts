@@ -2707,11 +2707,11 @@ export const products: any[] = [
       "CE Certification"
     ],
     "images": [
-      "/images/products/dead-animal-solid-waste-incinerator/angle-2.jpg",
-      "/images/products/dead-animal-solid-waste-incinerator/primary.png",
-      "/images/products/dead-animal-solid-waste-incinerator/angle-3.jpg",
-      "/images/products/dead-animal-solid-waste-incinerator/angle-4.jpg",
-      "/images/products/dead-animal-solid-waste-incinerator/angle-5.jpg"
+      "/images/products/dead-animal-solid-waste-incinerator/view-1.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/view-2.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/view-3.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/view-4.jpg",
+      "/images/products/dead-animal-solid-waste-incinerator/view-5.jpg"
     ],
     "price": "On Request",
     "inStock": true,

@@ -3,11 +3,11 @@ import { type TeamMember, type Certification, type CoreValue, type Stat, type Na
 export const teamMembers: TeamMember[] = [
   {
     id: "tm-1",
-    name: "Hemant Bhamare",
-    role: "Operations Manager",
-    bio: "Ensures smooth project execution and daily operations.",
-    image: "/images/team/hemant.png",
-    email: "ops@irasynergy.com",
+    name: "Umesh More",
+    role: "Project Manager",
+    bio: "Manages the planning and execution of projects.",
+    image: "/images/team/umesh.jpg",
+    email: "sales@irasynergy.com",
     linkedin: "#",
   },
   {
@@ -21,11 +21,11 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: "tm-3",
-    name: "Umesh More",
-    role: "Project Manager",
-    bio: "Manages the planning and execution of projects.",
-    image: "/images/team/umesh.jpg",
-    email: "sales@irasynergy.com",
+    name: "Hemant Bhamare",
+    role: "Operations Manager",
+    bio: "Ensures smooth project execution and daily operations.",
+    image: "/images/team/hemant.png",
+    email: "ops@irasynergy.com",
     linkedin: "#",
   },
 ];
