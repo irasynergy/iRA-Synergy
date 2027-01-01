@@ -16,6 +16,18 @@ import type { SupportedLanguage } from "@/lib/ai/knowledge";
 
 export const maxDuration = 30;
 
+// Module-level cached Google provider instance
+let cachedGoogleKey = "";
+let cachedGoogleProvider: ReturnType<typeof createGoogle> | null = null;
+
+function getGoogleProvider(apiKey: string) {
+  if (!cachedGoogleProvider || cachedGoogleKey !== apiKey) {
+    cachedGoogleKey = apiKey;
+    cachedGoogleProvider = createGoogle({ apiKey });
+  }
+  return cachedGoogleProvider;
+}
+
 // In-memory sliding-window rate limiter (25 requests / 60s per IP)
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 25;
@@ -117,7 +129,7 @@ export async function POST(req: Request) {
   }
 
   const rawMessages = parsed.data.messages as UIMessage[];
-  const trimmedMessages = rawMessages.slice(-20);
+  const trimmedMessages = rawMessages.slice(-14);
 
   // Guard against overly long user messages
   for (const m of trimmedMessages) {
@@ -150,7 +162,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const googleProvider = createGoogle({ apiKey });
+    const googleProvider = getGoogleProvider(apiKey);
     const modelId = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
     const modelMessages = await convertToModelMessages(trimmedMessages);
 
@@ -161,6 +173,7 @@ export async function POST(req: Request) {
       tools: iraTools,
       stopWhen: isStepCount(5),
       temperature: 0.2,
+      maxOutputTokens: 700,
     });
 
     return createUIMessageStreamResponse({

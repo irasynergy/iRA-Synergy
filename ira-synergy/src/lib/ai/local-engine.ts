@@ -8,6 +8,7 @@ import {
   listCategoriesData,
   getCompanyInfoData,
   findProductExactOrFuzzy,
+  detectExplicitCategory,
   toProductSummaryCard,
   extractSearchTokens,
   type AssistantCardPayload,
@@ -500,16 +501,19 @@ export function runLocalAssistant(
     };
   }
 
-  // 4. Categories / All products listing (also check if asking about a specific category like "waste management")
-  if (isCategories || (searchProductsData(query, undefined, 6).totalMatches > 0 && /वेस्ट मैनेजमेंट|waste management|smart city|renewable energy|public health|fitness|education/i.test(query) && !matchedInQuery)) {
+  // 4. Categories / All products listing (also check if asking about a specific category or brand line)
+  const explicitCatMatch = detectExplicitCategory(query);
+  if (isCategories || (explicitCatMatch && !matchedInQuery)) {
     const catData = listCategoriesData();
-    const matchedCat = catData.categories.find((c) =>
-      lower.includes(c.name.toLowerCase()) ||
-      (c.name === "Waste Management" && /वेस्ट|कचरा|kachra/.test(query)) ||
-      (c.name === "Renewable Energy" && /solar|सोलर|सौर/.test(query)) ||
-      (c.name === "Public Health" && /health|hygiene|toilet|sanitation/.test(query)) ||
-      (c.name === "Fitness" && /gym|fitness|जिम/.test(query))
-    );
+    const matchedCat = explicitCatMatch
+      ? catData.categories.find((c) => c.name === explicitCatMatch)
+      : catData.categories.find((c) =>
+          lower.includes(c.name.toLowerCase()) ||
+          (c.name === "Waste Management" && /वेस्ट|कचरा|kachra/.test(query)) ||
+          (c.name === "Renewable Energy" && /solar|सोलर|सौर/.test(query)) ||
+          (c.name === "Public Health" && /health|hygiene|toilet|sanitation/.test(query)) ||
+          (c.name === "Fitness" && /gym|fitness|जिम/.test(query))
+        );
 
     if (matchedCat) {
       const catHits = searchProductsData("", matchedCat.name, 6);
@@ -567,9 +571,7 @@ export function runLocalAssistant(
     return {
       language: lang,
       text: lines.join("\n"),
-      cards: {
-        products: allProducts.slice(0, 4).map(toProductSummaryCard),
-      },
+      cards: undefined,
     };
   }
 

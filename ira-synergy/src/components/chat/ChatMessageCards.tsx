@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, memo, type ReactNode } from "react";
 import Link from "next/link";
 import {
   FileDown,
@@ -86,7 +86,20 @@ function renderInlineFormatting(line: string, keyPrefix: string): ReactNode[] {
   });
 }
 
-export function SafeFormattedText({ text }: { text: string }) {
+const BADGE_PILL_STYLES: Record<string, string> = {
+  "IRA'S Learn": "bg-blue-700 text-white",
+  "IRA'S Eco": "bg-emerald-600 text-white",
+  "IRA'S Renew": "bg-amber-600 text-white",
+  "IRA'S Care": "bg-rose-600 text-white",
+  "IRA'S PlayFit": "bg-teal-600 text-white",
+  "IRA'S Urban": "bg-slate-800 text-white",
+};
+
+export const SafeFormattedText = memo(function SafeFormattedText({
+  text,
+}: {
+  text: string;
+}) {
   const blocks = text.split(/\n{2,}/);
   const bulletRe = /^(?:[-•*])\s+/;
   const headingRe = /^#{1,4}\s+/;
@@ -147,9 +160,9 @@ export function SafeFormattedText({ text }: { text: string }) {
       })}
     </div>
   );
-}
+});
 
-export function AssistantProductCard({
+export const AssistantProductCard = memo(function AssistantProductCard({
   product,
   onRequestQuote,
 }: {
@@ -164,13 +177,26 @@ export function AssistantProductCard({
           <img
             src={product.image}
             alt={product.name}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain"
           />
         </div>
         <div className="min-w-0 flex-1">
-          <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-ira-primary bg-emerald-50 px-1.5 py-0.5 rounded">
-            {product.category}
-          </span>
+          <div className="flex items-center flex-wrap gap-1">
+            <span className="inline-block text-[10px] font-semibold uppercase tracking-wide text-ira-primary bg-emerald-50 px-1.5 py-0.5 rounded">
+              {product.category}
+            </span>
+            {product.badge && (
+              <span
+                className={`inline-block text-[9.5px] font-bold tracking-wide px-1.5 py-0.5 rounded-full ${
+                  BADGE_PILL_STYLES[product.badge] || "bg-ira-primary text-white"
+                }`}
+              >
+                {product.badge}
+              </span>
+            )}
+          </div>
           <h4 className="text-[13px] font-semibold text-gray-900 leading-snug mt-0.5 line-clamp-2">
             {product.name}
           </h4>
@@ -217,9 +243,9 @@ export function AssistantProductCard({
       </div>
     </div>
   );
-}
+});
 
-export function AssistantCompareTable({
+export const AssistantCompareTable = memo(function AssistantCompareTable({
   comparison,
   onRequestQuote,
 }: {
@@ -296,7 +322,7 @@ export function AssistantCompareTable({
       </div>
     </div>
   );
-}
+});
 
 const FORM_LABELS: Record<
   SupportedLanguage,

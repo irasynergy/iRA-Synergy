@@ -8,7 +8,7 @@ import {
 } from "@/data/company";
 import { solutions } from "@/data/solutions";
 import { projects } from "@/data/projects";
-import type { Product } from "@/types";
+import type { Product, ProductCategory } from "@/types";
 
 export const allProducts: Product[] = rawProducts as Product[];
 
@@ -23,6 +23,7 @@ export interface ProductSummaryCard {
   slug: string;
   name: string;
   category: string;
+  badge?: string;
   shortDescription: string;
   image: string;
   topSpecs: { label: string; value: string }[];
@@ -123,16 +124,16 @@ const SYNONYM_MAP: Record<string, string[]> = {
   shala: ["lab", "atal", "tinkering", "science", "robotics", "library"],
   college: ["lab", "library", "science", "robotics", "reading"],
   library: ["library", "digital", "reading", "portable"],
-  hospital: ["bio", "medical", "incinerator", "sanitary", "napkin", "purifier"],
-  clinic: ["bio", "medical", "incinerator", "sanitary", "napkin"],
-  aspatal: ["bio", "medical", "incinerator", "sanitary"],
-  davakhana: ["bio", "medical", "incinerator", "sanitary"],
-  hotel: ["compost", "food", "organic", "biogas", "trolley"],
-  canteen: ["compost", "food", "organic", "vending", "trolley"],
-  restaurant: ["compost", "food", "organic", "trolley"],
-  society: ["compost", "organic", "fitness", "gym", "bin", "solar"],
-  park: ["fitness", "gym", "solar", "bench", "tree", "purifier", "kids"],
-  garden: ["fitness", "gym", "solar", "bench", "tree", "kids"],
+  hospital: ["bio", "medical", "incinerator"],
+  clinic: ["bio", "medical", "incinerator"],
+  aspatal: ["bio", "medical", "incinerator"],
+  davakhana: ["bio", "medical", "incinerator"],
+  hotel: ["compost", "food", "organic", "biogas"],
+  canteen: ["compost", "food", "organic", "biogas"],
+  restaurant: ["compost", "food", "organic", "biogas"],
+  society: ["compost", "organic", "waste"],
+  park: ["fitness", "gym", "outdoor", "adult", "kids"],
+  garden: ["fitness", "gym", "outdoor", "adult", "kids"],
   gym: ["fitness", "outdoor", "adult", "kids"],
   vyayam: ["fitness", "gym", "outdoor"],
   kids: ["kids", "learning", "fitness", "station"],
@@ -154,8 +155,8 @@ const SYNONYM_MAP: Record<string, string[]> = {
   biogas: ["bio-gas", "biogas", "containerized", "gas"],
   gas: ["bio-gas", "biogas", "gasifier"],
   gobar: ["bio-gas", "biogas", "compost"],
-  air: ["air", "purifier", "scrubber", "smoke"],
-  hawa: ["air", "purifier", "smoke"],
+  air: ["air", "purifier"],
+  hawa: ["air", "purifier"],
   dhua: ["smoke", "scrubber", "smokeless"],
   smoke: ["smoke", "scrubber", "smokeless"],
   water: ["water", "atm", "pure"],
@@ -164,7 +165,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   bus: ["bus", "stop", "shelter", "solar"],
   shelter: ["shelter", "cyclone", "bus", "stop"],
   cyclone: ["cyclone", "safe", "zone", "shelter"],
-  food: ["food", "trolley", "stall", "compost", "vending"],
+  food: ["food", "trolley", "stall"],
   stall: ["container", "food", "stall", "trolley"],
   snack: ["snacks", "beverage", "vending"],
   snacks: ["snacks", "beverage", "vending"],
@@ -200,7 +201,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   "भट्टी": ["incinerator"],
   "इंसिनरेटर": ["incinerator"],
   "प्लास्टिक": ["plastic", "shredder", "crusher", "grinder", "baling"],
-  "सोलर": ["solar", "tree", "bench", "bus", "purifier"],
+  "सोलर": ["solar", "tree", "bench", "renewable"],
   "शौचालय": ["toilet", "electronic"],
   "पानी": ["water", "atm"],
   "जिम": ["fitness", "outdoor", "adult", "kids"],
@@ -287,6 +288,38 @@ export function extractSearchTokens(query: string): string[] {
     expanded.add("management");
   }
 
+  // Expand official category brand-line phrases
+  if (cleaned.includes("ira's learn") || cleaned.includes("iras learn") || cleaned.includes("ira learn")) {
+    expanded.add("education");
+    expanded.add("learn");
+    expanded.add("lab");
+    expanded.add("library");
+  }
+  if (cleaned.includes("ira's eco") || cleaned.includes("iras eco") || cleaned.includes("ira eco")) {
+    expanded.add("waste");
+    expanded.add("management");
+    expanded.add("eco");
+  }
+  if (cleaned.includes("ira's renew") || cleaned.includes("iras renew") || cleaned.includes("ira renew")) {
+    expanded.add("renewable");
+    expanded.add("solar");
+    expanded.add("renew");
+  }
+  if (cleaned.includes("ira's care") || cleaned.includes("iras care") || cleaned.includes("ira care")) {
+    expanded.add("public");
+    expanded.add("health");
+    expanded.add("care");
+  }
+  if (cleaned.includes("ira's playfit") || cleaned.includes("iras playfit") || cleaned.includes("playfit")) {
+    expanded.add("fitness");
+    expanded.add("playfit");
+  }
+  if (cleaned.includes("ira's urban") || cleaned.includes("iras urban") || cleaned.includes("ira urban")) {
+    expanded.add("smart");
+    expanded.add("city");
+    expanded.add("urban");
+  }
+
   return Array.from(expanded);
 }
 
@@ -299,6 +332,7 @@ export function toProductSummaryCard(p: Product): ProductSummaryCard {
     slug: p.slug,
     name: p.name,
     category: p.category,
+    badge: p.badge,
     shortDescription: p.shortDescription || p.description.slice(0, 180),
     image: p.images?.[0] || "/images/logo.jpg",
     topSpecs,
@@ -319,18 +353,51 @@ export function toProductDetailPayload(p: Product): ProductDetailPayload {
   };
 }
 
+interface IndexedProductFields {
+  name: string;
+  slug: string;
+  category: string;
+  badge: string;
+  shortDesc: string;
+  desc: string;
+  features: string;
+  specs: string;
+  certs: string;
+}
+
+const PRODUCT_SEARCH_INDEX = new Map<string, IndexedProductFields>(
+  allProducts.map((product) => [
+    product.slug,
+    {
+      name: normalizeText(product.name),
+      slug: normalizeText(product.slug),
+      category: normalizeText(product.category),
+      badge: normalizeText(product.badge || ""),
+      shortDesc: normalizeText(product.shortDescription || ""),
+      desc: normalizeText(product.description || ""),
+      features: normalizeText((product.features || []).join(" ")),
+      specs: normalizeText(
+        (product.specs || []).map((s) => `${s.label} ${s.value}`).join(" ")
+      ),
+      certs: normalizeText((product.certifications || []).join(" ")),
+    },
+  ])
+);
+
 export function scoreProduct(product: Product, query: string, tokens: string[]): number {
   const normQuery = normalizeText(query);
-  const name = normalizeText(product.name);
-  const slug = normalizeText(product.slug);
-  const category = normalizeText(product.category);
-  const shortDesc = normalizeText(product.shortDescription || "");
-  const desc = normalizeText(product.description || "");
-  const features = normalizeText((product.features || []).join(" "));
-  const specs = normalizeText(
-    (product.specs || []).map((s) => `${s.label} ${s.value}`).join(" ")
-  );
-  const certs = normalizeText((product.certifications || []).join(" "));
+  const idx = PRODUCT_SEARCH_INDEX.get(product.slug);
+  const name = idx ? idx.name : normalizeText(product.name);
+  const slug = idx ? idx.slug : normalizeText(product.slug);
+  const category = idx ? idx.category : normalizeText(product.category);
+  const badge = idx ? idx.badge : normalizeText(product.badge || "");
+  const shortDesc = idx ? idx.shortDesc : normalizeText(product.shortDescription || "");
+  const desc = idx ? idx.desc : normalizeText(product.description || "");
+  const features = idx ? idx.features : normalizeText((product.features || []).join(" "));
+  const specs = idx
+    ? idx.specs
+    : normalizeText((product.specs || []).map((s) => `${s.label} ${s.value}`).join(" "));
+  const certs = idx ? idx.certs : normalizeText((product.certifications || []).join(" "));
 
   let score = 0;
 
@@ -338,6 +405,7 @@ export function scoreProduct(product: Product, query: string, tokens: string[]):
     if (name === normQuery || slug === normQuery) score += 150;
     else if (name.includes(normQuery)) score += 80;
     else if (normQuery.includes(name) && name.length >= 5) score += 70;
+    if (badge && (badge === normQuery || normQuery.includes(badge))) score += 60;
     if (category.includes(normQuery)) score += 30;
   }
 
@@ -348,6 +416,7 @@ export function scoreProduct(product: Product, query: string, tokens: string[]):
     if (wordRe.test(name)) tokScore += 18;
     else if (name.includes(tok)) tokScore += 12;
 
+    if (badge && (wordRe.test(badge) || badge.includes(tok))) tokScore += 14;
     if (wordRe.test(slug)) tokScore += 8;
     if (category.includes(tok)) tokScore += 8;
     if (wordRe.test(shortDesc)) tokScore += 5;
@@ -361,21 +430,69 @@ export function scoreProduct(product: Product, query: string, tokens: string[]):
   return score;
 }
 
+export function detectExplicitCategory(query: string): ProductCategory | undefined {
+  const norm = normalizeText(query);
+  if (!norm) return undefined;
+
+  if (
+    /\b(education|ira s learn|iras learn|ira learn|smart school)\b/.test(norm) ||
+    /(शिक्षा|शिक्षण|शाळा)/.test(query)
+  ) {
+    return "Education";
+  }
+  if (
+    /\b(waste management|ira s eco|iras eco|ira eco)\b/.test(norm) ||
+    /(वेस्ट मैनेजमेंट|वेस्ट मॅनेजमेंट)/.test(query)
+  ) {
+    return "Waste Management";
+  }
+  if (
+    /\b(renewable energy|ira s renew|iras renew|ira renew)\b/.test(norm) ||
+    /(सौर ऊर्जा|अक्षय ऊर्जा|नवीकरणीय ऊर्जा)/.test(query)
+  ) {
+    return "Renewable Energy";
+  }
+  if (
+    /\b(public health|hygiene|ira s care|iras care|ira care)\b/.test(norm) ||
+    /(सार्वजनिक स्वास्थ्य|आरोग्य|स्वच्छता)/.test(query)
+  ) {
+    return "Public Health";
+  }
+  if (
+    /\b(fitness|open gym|ira s playfit|iras playfit|playfit)\b/.test(norm) ||
+    /(फिटनेस|जिम|व्यायाम)/.test(query)
+  ) {
+    return "Fitness";
+  }
+  if (
+    /\b(smart city|ira s urban|iras urban|ira urban)\b/.test(norm) ||
+    /(स्मार्ट सिटी)/.test(query)
+  ) {
+    return "Smart City";
+  }
+  return undefined;
+}
+
 export function searchProductsData(
   query: string,
   category?: string,
   limit = 6
-): { totalMatches: number; results: ProductSummaryCard[] } {
-  const normCategory = category ? normalizeText(category) : "";
+): { category?: string; totalMatches: number; results: ProductSummaryCard[] } {
+  const explicitCat = category?.trim() || detectExplicitCategory(query);
+  const normCategory = explicitCat ? normalizeText(explicitCat) : "";
   const pool = normCategory
-    ? allProducts.filter((p) => normalizeText(p.category).includes(normCategory))
+    ? allProducts.filter((p) => {
+        const pc = normalizeText(p.category);
+        return pc === normCategory || pc.includes(normCategory);
+      })
     : allProducts;
 
   const tokens = extractSearchTokens(query);
 
   if (tokens.length === 0 && normCategory) {
+    const lockedCategory = pool[0]?.category || explicitCat;
     const sliced = pool.slice(0, limit).map(toProductSummaryCard);
-    return { totalMatches: pool.length, results: sliced };
+    return { category: lockedCategory, totalMatches: pool.length, results: sliced };
   }
 
   if (tokens.length === 0) {
@@ -387,9 +504,28 @@ export function searchProductsData(
     .filter((item) => item.score >= 10)
     .sort((a, b) => b.score - a.score);
 
+  if (scored.length === 0) {
+    return { category: explicitCat, totalMatches: 0, results: [] };
+  }
+
+  // Strict category lock: never mix products from other categories in results
+  const lockedCategory = scored[0].product.category;
+  const sameCategory = scored.filter(
+    (item) => item.product.category === lockedCategory
+  );
+
+  const topScore = sameCategory[0].score;
+  const filtered =
+    topScore >= 80
+      ? sameCategory.filter(
+          (item) => item.score >= Math.max(14, Math.floor(topScore * 0.25))
+        )
+      : sameCategory;
+
   return {
-    totalMatches: scored.length,
-    results: scored.slice(0, limit).map((item) => toProductSummaryCard(item.product)),
+    category: lockedCategory,
+    totalMatches: filtered.length,
+    results: filtered.slice(0, limit).map((item) => toProductSummaryCard(item.product)),
   };
 }
 
@@ -491,6 +627,7 @@ export function compareProductsData(namesOrSlugs: string[]): ComparisonPayload |
 }
 
 interface RecommendationRule {
+  category: ProductCategory;
   keywords: string[];
   slugs: string[];
   rationale: string;
@@ -498,17 +635,17 @@ interface RecommendationRule {
 
 const RECOMMENDATION_RULES: RecommendationRule[] = [
   {
+    category: "Waste Management",
     keywords: ["hospital", "clinic", "medical", "biomedical", "bio-medical", "healthcare", "aspatal", "davakhana", "अस्पताल", "हॉस्पिटल"],
     slugs: [
       "bio-medical-waste-incinerator",
       "solid-waste-incinerator",
-      "sanitary-napkin-vending-machine",
-      "fresh-air-purifier-indoor-unit",
     ],
-    rationale: "CPCB & MOEF compliant biomedical incinerators and hygiene systems designed for hospitals, clinics, and laboratories.",
+    rationale: "CPCB & MOEF compliant biomedical incinerators (IRA'S Eco) designed for hospitals, clinics, and laboratories.",
   },
   {
-    keywords: ["school", "college", "education", "student", "stem", "nep", "atl", "shala", "university", "स्कूल", "कॉलेज", "शिक्षा", "शाळा"],
+    category: "Education",
+    keywords: ["school", "college", "education", "student", "stem", "nep", "atl", "shala", "university", "library", "robotics", "science lab", "स्कूल", "कॉलेज", "शिक्षा", "शाळा"],
     slugs: [
       "atal-tinkering-lab",
       "ai-robotics-lab",
@@ -517,19 +654,21 @@ const RECOMMENDATION_RULES: RecommendationRule[] = [
       "portable-digital-library",
       "smart-reading-room-digital-library",
     ],
-    rationale: "NEP 2020 and CBSE-aligned interactive STEM labs, safety labs, and digital library setups.",
+    rationale: "NEP 2020 and CBSE-aligned interactive STEM labs, safety labs, and digital library setups (IRA'S Learn).",
   },
   {
-    keywords: ["hotel", "restaurant", "canteen", "kitchen", "food waste", "wet waste", "society", "residential", "temple", "airport", "mess", "खाद", "किचन", "होटल"],
+    category: "Waste Management",
+    keywords: ["hotel", "restaurant", "canteen", "kitchen", "food waste", "wet waste", "society", "residential", "temple", "airport", "mess", "compost", "biogas", "bio-gas", "organic", "खाद", "किचन", "होटल"],
     slugs: [
       "automatic-organic-food-waste-compost-machine",
       "rotary-drum-composter-machine",
       "containerized-bio-gas-plant",
     ],
-    rationale: "Automated composting and biogas systems that convert organic/kitchen waste into compost or clean energy with up to 80–90% volume reduction.",
+    rationale: "Automated composting and biogas systems (IRA'S Eco) that convert organic/kitchen waste into compost or clean energy with up to 80–90% volume reduction.",
   },
   {
-    keywords: ["plastic", "recycling", "recycle", "pet", "bottle", "scrap", "bale", "pavement", "प्लास्टिक", "रीसाइक्लिंग"],
+    category: "Waste Management",
+    keywords: ["plastic", "recycling", "recycle", "pet", "bottle", "scrap", "bale", "baler", "pavement", "interlock", "fatka", "grinder", "प्लास्टिक", "रीसाइक्लिंग"],
     slugs: [
       "plastic-shredder-machine",
       "pet-bottle-crusher",
@@ -538,63 +677,98 @@ const RECOMMENDATION_RULES: RecommendationRule[] = [
       "plastic-waste-grinder-machine",
       "plastic-waste-interlock-pavement-block-plant",
     ],
-    rationale: "End-to-end plastic waste processing line from dust removal and shredding/crushing to baling and interlock pavement block manufacturing.",
+    rationale: "End-to-end plastic waste processing line (IRA'S Eco) from dust removal and shredding/crushing to baling and interlock pavement block manufacturing.",
   },
   {
-    keywords: ["municipality", "municipal", "smart city", "corporation", "gram panchayat", "panchayat", "ward", "swachh", "city", "nagar", "नगरपालिका", "महानगरपालिका"],
+    category: "Waste Management",
+    keywords: ["municipality", "municipal", "corporation", "gram panchayat", "panchayat", "ward", "swachh", "solid waste", "garbage", "dustbin", "bin", "trommel", "screening", "gasifier", "scrubber", "smoke", "fuel-free", "कचरा", "नगरपालिका", "महानगरपालिका"],
     slugs: [
       "e-cart-for-garbage",
       "smart-waste-bin",
-      "automatic-organic-food-waste-compost-machine",
       "trommel-screening-machine-with-feeding-conveyor",
       "municipal-solid-waste-shredder-machine",
       "gasifier-municipal-solid-waste-to-energy-generation-plant",
-      "smart-electronic-toilet-unit",
-      "solar-smart-bench",
+      "fuel-free-solid-waste-incinerator",
+      "solid-waste-incinerator-with-smoke-control-system",
+      "smoke-control-unit",
     ],
-    rationale: "Integrated Swachh Bharat & Smart City infrastructure covering waste collection, sorting, composting, energy recovery, and public amenities.",
+    rationale: "Integrated Swachh Bharat waste management systems (IRA'S Eco) covering collection, sorting, shredding, incineration, and smoke control.",
   },
   {
-    keywords: ["park", "garden", "gym", "fitness", "exercise", "workout", "playground", "kids", "children", "sports", "जिम", "पार्क", "बगीचा"],
+    category: "Waste Management",
+    keywords: ["animal", "poultry", "slaughterhouse", "carcass", "hatchery", "livestock", "dead animal"],
+    slugs: ["2-in-1-solid-waste-dead-animal-waste-incinerator"],
+    rationale: "Dual-chamber high-temperature thermal disposal system (IRA'S Eco, up to 1200°C) engineered for poultry, livestock, and carcass waste.",
+  },
+  {
+    category: "Waste Management",
+    keywords: ["coconut", "nariyal", "husk"],
+    slugs: ["coconut-waste-shredder-machine"],
+    rationale: "Heavy-duty coconut waste shredder (IRA'S Eco) engineered for efficient organic biomass shredding.",
+  },
+  {
+    category: "Public Health",
+    keywords: ["air purifier", "indoor air", "outdoor air", "aqi", "pm2.5", "purifier"],
+    slugs: [
+      "fresh-air-purifier-indoor-unit",
+      "solar-powered-outdoor-air-purifier",
+    ],
+    rationale: "HEPA & activated carbon air purification systems (IRA'S Care) for healthier indoor and outdoor public spaces.",
+  },
+  {
+    category: "Public Health",
+    keywords: ["water", "atm", "drinking", "ro", "pani", "paani", "पानी"],
+    slugs: ["pure-water-atm"],
+    rationale: "4-stage RO + UV + Ozonation automated drinking water ATM (IRA'S Care) for safe public hydration.",
+  },
+  {
+    category: "Public Health",
+    keywords: ["toilet", "sanitation", "washroom", "shauchalay", "sandas", "sanitary", "napkin", "pad", "menstrual", "hygiene", "शौचालय"],
+    slugs: [
+      "smart-electronic-toilet-unit",
+      "sanitary-napkin-vending-machine",
+    ],
+    rationale: "Automated hygiene and sanitation units (IRA'S Care) built for schools, workplaces, hospitals, and public areas.",
+  },
+  {
+    category: "Public Health",
+    keywords: ["vending", "cloth bag", "bag", "snacks", "beverage", "food trolley", "food stall", "vendor", "street food", "livelihood"],
+    slugs: [
+      "smart-vend-cloth-bag-vending-machine",
+      "snacks-beverage-vending-machine",
+      "food-trolley",
+      "container-food-stall",
+    ],
+    rationale: "Automated vending solutions and hygienic stainless-steel food vending units (IRA'S Care).",
+  },
+  {
+    category: "Fitness",
+    keywords: ["park", "garden", "gym", "fitness", "exercise", "workout", "playground", "kids", "children", "sports", "adult", "जिम", "पार्क", "बगीचा", "व्यायाम"],
     slugs: [
       "adult-outdoor-fitness-hub",
       "kids-outdoor-fitness-hub",
-      "solar-smart-bench",
-      "solar-powered-outdoor-air-purifier",
-      "solar-tree",
     ],
-    rationale: "Weather-resistant EN 16630 compliant outdoor fitness hubs and solar-powered public park amenities.",
+    rationale: "Weather-resistant EN 16630 compliant outdoor fitness hubs (IRA'S PlayFit) for adults and kids.",
   },
   {
-    keywords: ["animal", "poultry", "slaughterhouse", "carcass", "hatchery", "livestock", "dead animal"],
-    slugs: ["2-in-1-solid-waste-dead-animal-waste-incinerator"],
-    rationale: "Dual-chamber high-temperature thermal disposal system (up to 1200°C) engineered for poultry, livestock, and carcass waste.",
-  },
-  {
-    keywords: ["solar", "renewable", "clean energy", "power", "off-grid", "ev", "electric", "सोलर", "ऊर्जा"],
+    category: "Renewable Energy",
+    keywords: ["solar", "renewable", "clean energy", "solar tree", "solar bench", "off-grid", "ev", "electric van", "market van", "सोलर", "ऊर्जा"],
     slugs: [
       "solar-tree",
       "solar-smart-bench",
-      "smart-city-bus-shelter",
+      "electric-mobile-market-van",
+    ],
+    rationale: "Clean solar and electric renewable energy solutions (IRA'S Renew) engineered for low operating costs.",
+  },
+  {
+    category: "Smart City",
+    keywords: ["smart city", "csr", "coastal", "disaster", "cyclone", "flood", "shelter", "bus stop", "bus shelter", "smart pole", "pole", "cctv", "urban"],
+    slugs: [
       "smart-pole",
-      "solar-powered-outdoor-air-purifier",
-      "electric-mobile-market-van",
-      "e-cart-for-garbage",
-    ],
-    rationale: "Solar and electric clean-energy solutions built for low operating costs and Smart City sustainability.",
-  },
-  {
-    keywords: ["csr", "coastal", "disaster", "cyclone", "flood", "water", "atm", "drinking", "shelter", "vendor", "street food", "livelihood"],
-    slugs: [
+      "smart-city-bus-shelter",
       "cyclone-safe-zone-shelter",
-      "pure-water-atm",
-      "smart-electronic-toilet-unit",
-      "food-trolley",
-      "container-food-stall",
-      "electric-mobile-market-van",
-      "smart-vend-cloth-bag-vending-machine",
     ],
-    rationale: "High-impact CSR, disaster resilience, clean drinking water, sanitation, and livelihood support solutions.",
+    rationale: "Turnkey Smart City and disaster-resilient urban infrastructure solutions (IRA'S Urban).",
   },
 ];
 
@@ -603,36 +777,63 @@ export function recommendProductsData(params: {
   wasteType?: string;
   capacity?: string;
   sector?: string;
-}): { rationale: string; recommendations: ProductSummaryCard[] } {
+  category?: string;
+}): { category?: string; rationale: string; recommendations: ProductSummaryCard[] } {
   const combined = normalizeText(
     `${params.useCase} ${params.wasteType || ""} ${params.capacity || ""} ${params.sector || ""}`
   );
 
+  const explicitCategory = params.category?.trim() || detectExplicitCategory(combined);
+  const normExplicit = explicitCategory ? normalizeText(explicitCategory) : "";
+
+  // Score every rule; restrict strictly to explicit category when provided
+  const ruleMatches = RECOMMENDATION_RULES.filter(
+    (rule) => !normExplicit || normalizeText(rule.category) === normExplicit
+  )
+    .map((rule) => {
+      const kwHits = rule.keywords.filter((kw) => combined.includes(kw)).length;
+      return { rule, kwHits };
+    })
+    .filter((entry) => entry.kwHits > 0)
+    .sort((a, b) => b.kwHits - a.kwHits);
+
+  // Lock onto ONE winning category
+  const searchProbe = searchProductsData(combined, explicitCategory, 4);
+  const targetCategory =
+    explicitCategory ||
+    ruleMatches[0]?.rule.category ||
+    searchProbe.category;
+
   const matchedSlugs = new Set<string>();
   const rationales: string[] = [];
 
-  for (const rule of RECOMMENDATION_RULES) {
-    if (rule.keywords.some((kw) => combined.includes(kw))) {
-      for (const s of rule.slugs) matchedSlugs.add(s);
-      rationales.push(rule.rationale);
-    }
+  for (const { rule } of ruleMatches) {
+    if (targetCategory && rule.category !== targetCategory) continue;
+    for (const s of rule.slugs) matchedSlugs.add(s);
+    rationales.push(rule.rationale);
   }
 
-  // Also blend in direct keyword search results for specificity (e.g. "500 kg/day food waste")
-  const searchHits = searchProductsData(combined, undefined, 4);
-  for (const r of searchHits.results) {
-    matchedSlugs.add(r.slug);
+  // Blend in direct keyword search results ONLY from the exact same category
+  const sameCatSearch = targetCategory
+    ? searchProductsData(combined, targetCategory, 4)
+    : searchProbe;
+  for (const r of sameCatSearch.results) {
+    if (!targetCategory || r.category === targetCategory) {
+      matchedSlugs.add(r.slug);
+    }
   }
 
   let recommended: Product[] = [];
   for (const slug of matchedSlugs) {
     const p = allProducts.find((item) => item.slug === slug);
-    if (p) recommended.push(p);
+    if (p && (!targetCategory || p.category === targetCategory)) {
+      recommended.push(p);
+    }
   }
 
   // Prioritize items that actually match search tokens if many matched
   const tokens = extractSearchTokens(combined);
-  if (recommended.length > 5 && tokens.length > 0) {
+  if (recommended.length > 4 && tokens.length > 0) {
     recommended = recommended
       .map((p) => ({ p, s: scoreProduct(p, combined, tokens) }))
       .sort((a, b) => b.s - a.s)
@@ -642,9 +843,12 @@ export function recommendProductsData(params: {
   const finalSlice = recommended.slice(0, 4).map(toProductSummaryCard);
 
   return {
+    category: targetCategory,
     rationale:
       rationales.length > 0
-        ? rationales.slice(0, 2).join(" ")
+        ? rationales[0]
+        : targetCategory
+        ? `Top matching ${targetCategory} products based on your requirement.`
         : "Top matching iRA Synergy products based on your requirement.",
     recommendations: finalSlice,
   };

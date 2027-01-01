@@ -13,7 +13,7 @@ import { saveAndEmailEnquiry } from "@/lib/ai/enquiry";
 export const iraTools = {
   searchProducts: tool({
     description:
-      "Search iRA Synergy products by keyword, application, or category. Use this whenever a user asks what products match a term or wants a list of products.",
+      "Search iRA Synergy products strictly within a single matching category by keyword, application, or category. Never returns products from unrelated categories. Use this whenever a user asks what products match a term or wants a list of products in a category.",
     inputSchema: z.object({
       query: z
         .string()
@@ -21,7 +21,7 @@ export const iraTools = {
       category: z
         .string()
         .optional()
-        .describe("Optional category filter: Smart City, Renewable Energy, Waste Management, Public Health, Fitness, or Education"),
+        .describe("Optional exact category filter: Smart City, Renewable Energy, Waste Management, Public Health, Fitness, or Education"),
       limit: z.number().int().min(1).max(10).optional().describe("Maximum number of results (default 6)"),
     }),
     execute: async ({ query, category, limit }) => {
@@ -70,15 +70,19 @@ export const iraTools = {
 
   recommendProducts: tool({
     description:
-      "Recommend the best iRA Synergy products based on a visitor's use case, sector (hospital, school, municipality, hotel, CSR, park, recycling), waste type, or daily capacity.",
+      "Recommend the best iRA Synergy products strictly within the single matching category based on a visitor's use case, sector, waste type, or daily capacity. Never suggest products from unrelated categories.",
     inputSchema: z.object({
       useCase: z.string().describe("Description of what the visitor needs"),
       wasteType: z.string().optional().describe("Optional waste type (e.g., food, biomedical, plastic, municipal, animal)"),
       capacity: z.string().optional().describe("Optional capacity (e.g., 50 kg/day, 500 kg/hr)"),
       sector: z.string().optional().describe("Optional sector (e.g., hospital, school, municipality, hotel, society, CSR)"),
+      category: z
+        .string()
+        .optional()
+        .describe("Optional exact category to lock recommendations to: Smart City, Renewable Energy, Waste Management, Public Health, Fitness, or Education"),
     }),
-    execute: async ({ useCase, wasteType, capacity, sector }) => {
-      return recommendProductsData({ useCase, wasteType, capacity, sector });
+    execute: async ({ useCase, wasteType, capacity, sector, category }) => {
+      return recommendProductsData({ useCase, wasteType, capacity, sector, category });
     },
   }),
 
